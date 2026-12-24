@@ -1,0 +1,100 @@
+@page
+@model RazorPagesDemo.Pages.IndexModel
+@{
+    ViewData["Title"] = "خانه";
+}
+
+<section class="hero p-4 p-lg-5 mb-4 shadow-sm">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+            <span class="badge bg-light text-primary mb-3">دوره آموزشی — فصل اول</span>
+            <h1 class="fw-bold mb-3">Razor Pages در ASP.NET Core</h1>
+            <p class="lead mb-4">
+                این پروژه، کد کامل و قابل اجرای ۳۲ جلسه فصل اول است؛ از ساختار اولین پروژه و
+                PageModel تا CRUD با SQLite، Page Filterها، Conventionها و مدیریت دسترسی‌ها.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+                <a class="btn btn-light text-primary fw-bold" asp-area="" asp-page="/Products/Index">شروع از بخش محصولات</a>
+                <a class="btn btn-outline-light" asp-area="" asp-page="/About">درباره دوره</a>
+                <a class="btn btn-outline-light" href="/mvc/status">تست Controller در کنار Razor Pages</a>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="bg-white text-dark rounded-4 p-4 shadow">
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="text-muted">محصولات ثبت‌شده</span>
+                    <strong>@Model.ProductCount</strong>
+                </div>
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="text-muted">درخواست‌های پشتیبانی</span>
+                    <strong>@Model.RequestCount</strong>
+                </div>
+                <hr />
+                <div class="small text-muted">
+                    کاربران نمونه برای تست ورود:<br />
+                    <code>admin / Admin@123</code> (مدیر)<br />
+                    <code>user / User@123</code> (کاربر عادی)
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-6 col-lg-3">
+        <div class="card h-100 shadow-sm feature-card">
+            <div class="card-body">
+                <h5 class="card-title">📄 ساختار و PageModel</h5>
+                <p class="card-text small text-muted">جلسات ۳ تا ۱۰: ساختار پروژه، فایل <code>.cshtml.cs</code>، چرخه حیات، مسیریابی، Handlerها و Resultها.</p>
+                <a class="btn btn-sm btn-outline-primary" asp-area="" asp-page="/HandlersDemo">دموی Handlerها</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <div class="card h-100 shadow-sm feature-card">
+            <div class="card-body">
+                <h5 class="card-title">🧩 رابط کاربری</h5>
+                <p class="card-text small text-muted">جلسات ۱۱ تا ۱۵: Layout، <code>_ViewStart</code>، <code>_ViewImports</code>، ViewData/TempData، Partial، ViewComponent، Tag Helper و Area.</p>
+                <a class="btn btn-sm btn-outline-primary" asp-area="" asp-page="/PartialsDemo">دموی اجزای UI</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <div class="card h-100 shadow-sm feature-card">
+            <div class="card-body">
+                <h5 class="card-title">📝 فرم‌ها و CRUD</h5>
+                <p class="card-text small text-muted">جلسات ۱۶ تا ۲۶: Model Binding، اعتبارسنجی، PageRemote، Anti-forgery، CRUD با SQLite، جست‌وجو و فرم چندمرحله‌ای.</p>
+                <a class="btn btn-sm btn-outline-primary" asp-area="" asp-page="/Feedback/Create">دموی اعتبارسنجی</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <div class="card h-100 shadow-sm feature-card">
+            <div class="card-body">
+                <h5 class="card-title">🛡️ فیلترها و امنیت</h5>
+                <p class="card-text small text-muted">جلسات ۲۷ تا ۳۲: Page Filterها، Conventionها، احراز هویت و مجوزدهی، صفحات ۴۰۳ و ۴۰۴ سفارشی.</p>
+                <a class="btn btn-sm btn-outline-primary" asp-area="" asp-page="/FiltersDemo">دموی فیلترها</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h5 class="card-title">📚 فهرست جلسات فصل اول</h5>
+        <p class="text-muted small mb-3">
+            توضیح هر جلسه به زبان ساده در پوشه <code>docs/chapter-01</code> قرار دارد و هر توضیح به فایل‌های کد مربوطه لینک شده است.
+        </p>
+        <div class="row g-2 small">
+            <div class="col-md-6 col-lg-4"><a asp-area="" asp-page="/About">۱ و ۲. معرفی و مقایسه با MVC</a></div>
+            <div class="col-md-6 col-lg-4"><a asp-area="" asp-page="/Products/Index">۲۰ تا ۲۵. CRUD با SQLite</a></div>
+            <div class="col-md-6 col-lg-4"><a asp-area="" asp-page="/Requests/New">۲۶. فرم چندمرحله‌ای</a></div>
+            <div class="col-md-6 col-lg-4"><a asp-area="" asp-page="/HandlersDemo">۹. Page Handlerها</a></div>
+            <div class="col-md-6 col-lg-4"><a asp-area="" asp-page="/ResultsDemo">۱۰. انواع Resultها</a></div>
+            <div class="col-md-6 col-lg-4"><a asp-area="" asp-page="/ViewDataDemo">۱۲. ViewData و TempData</a></div>
+            <div class="col-md-6 col-lg-4"><a asp-area="" asp-page="/PartialsDemo">۱۳. Partial، ViewComponent، TagHelper</a></div>
+            <div class="col-md-6 col-lg-4"><a asp-area="" asp-page="/FiltersDemo">۲۷ تا ۲۹. Page Filterها</a></div>
+            <div class="col-md-6 col-lg-4"><a asp-area="" asp-page="/Account/Register">۱۸. PageRemote</a></div>
+        </div>
+    </div>
+</div>

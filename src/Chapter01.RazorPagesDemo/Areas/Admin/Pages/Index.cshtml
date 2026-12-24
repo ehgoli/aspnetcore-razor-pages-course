@@ -1,0 +1,60 @@
+@page
+@model RazorPagesDemo.Areas.Admin.Pages.IndexModel
+@{
+    ViewData["Title"] = "پنل مدیریت (Area)";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <div>
+        <h1 class="mb-1">👑 پنل مدیریت</h1>
+        <p class="text-muted small mb-0">جلسه ۱۵ (Area) و جلسه ۳۱ (محدودسازی دسترسی به نقش Admin)</p>
+    </div>
+    <span class="badge bg-primary">Area: Admin</span>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card shadow-sm text-center h-100">
+            <div class="card-body">
+                <div class="display-6 fw-bold text-primary">@Model.ProductCount</div>
+                <div class="text-muted">کل محصولات</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow-sm text-center h-100">
+            <div class="card-body">
+                <div class="display-6 fw-bold text-danger">@Model.OutOfStockCount</div>
+                <div class="text-muted">محصولات ناموجود</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow-sm text-center h-100">
+            <div class="card-body">
+                <div class="display-6 fw-bold text-success">@Model.RequestCount</div>
+                <div class="text-muted">درخواست‌های پشتیبانی</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h5 class="card-title">چطور این Area ساخته شده است؟</h5>
+        <pre class="code-box mb-0">Areas/
+└── Admin/
+    ├── Pages/
+    │   ├── _ViewImports.cshtml   ← namespace و Tag Helperها
+    │   ├── _ViewStart.cshtml     ← اتصال به Layout اصلی
+    │   └── Index.cshtml(.cs)     ← آدرس: /Admin
+@* لینک‌دهی به صفحات Area: *@
+&lt;a asp-area="Admin" asp-page="/Index"&gt;پنل مدیریت&lt;/a&gt;</pre>
+    </div>
+</div>
+
+<div class="mt-3 d-flex gap-2">
+    @* جلسه ۱۵: در صفحات Area برای لینک به صفحات اصلی باید asp-area="" بگذاریم *@
+    <a class="btn btn-outline-primary" asp-area="" asp-page="/Products/Index">مدیریت محصولات</a>
+    <a class="btn btn-outline-secondary" asp-area="" asp-page="/Index">بازگشت به سایت</a>
+</div>

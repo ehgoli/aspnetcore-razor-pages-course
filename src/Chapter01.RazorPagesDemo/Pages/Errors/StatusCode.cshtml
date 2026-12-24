@@ -1,0 +1,15 @@
+@page
+@model RazorPagesDemo.Pages.Errors.StatusCodeModel
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<div class="text-center py-5">
+    <div class="display-1 fw-bold text-primary">@Model.Code</div>
+    <h1 class="mb-3">@Model.Title</h1>
+    <p class="lead text-muted">@Model.Message</p>
+    <div class="d-flex justify-content-center gap-2 mt-4">
+        <a class="btn btn-primary" asp-area="" asp-page="/Index">صفحه اصلی</a>
+        <a class="btn btn-outline-secondary" asp-area="" asp-page="/Products/Index">فهرست محصولات</a>
+    </div>
+</div>

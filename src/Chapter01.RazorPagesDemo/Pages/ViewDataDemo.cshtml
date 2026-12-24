@@ -1,0 +1,44 @@
+@page
+@model RazorPagesDemo.Pages.ViewDataDemoModel
+@{
+    ViewData["Title"] = "دموی ViewData و TempData";
+    // جلسه ۱۲: ViewData["Subtitle"] هم در همین صفحه قابل استفاده است
+    ViewData["Subtitle"] = "انتقال داده ساده بین Page، Layout و درخواست بعدی";
+}
+
+<h1 class="mb-2">جلسه ۱۲: ViewData و TempData</h1>
+<p class="text-muted">@ViewData["Subtitle"]</p>
+
+<div class="card shadow-sm mb-3">
+    <div class="card-body">
+        <h5 class="card-title">۱) ViewData</h5>
+        <p class="small text-muted">
+            ViewData یک دیکشنری با کلیدهای رشته‌ای است و فقط در همان درخواست زنده است.
+            مقدار <code>ViewData["Title"]</code> در Layout برای تگ <code>&lt;title&gt;</code> استفاده شده است.
+        </p>
+        <div class="alert alert-secondary mb-0">
+            <strong>ViewData["Message"]:</strong> @ViewData["Message"]
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h5 class="card-title">۲) TempData</h5>
+        <p class="small text-muted">
+            TempData برای انتقال پیام بین دو درخواست (معمولاً بعد از Redirect) استفاده می‌شود.
+            روی دکمه زیر کلیک کنید تا الگوی Post/Redirect/Get را ببینید.
+        </p>
+
+        @if (!string.IsNullOrEmpty(Model.FlashMessage))
+        {
+            <div class="alert alert-success">
+                <strong>TempData:</strong> @Model.FlashMessage
+            </div>
+        }
+
+        <form method="post">
+            <button type="submit" class="btn btn-primary">ارسال پیام با TempData و Redirect</button>
+        </form>
+    </div>
+</div>

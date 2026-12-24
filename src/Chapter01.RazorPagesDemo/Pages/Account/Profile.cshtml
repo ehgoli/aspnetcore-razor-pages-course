@@ -1,0 +1,37 @@
+@page
+@model RazorPagesDemo.Pages.Account.ProfileModel
+@{
+    ViewData["Title"] = "پروفایل کاربر";
+}
+
+<h1 class="mb-3">پروفایل کاربر</h1>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <p>این صفحه از طریق Convention زیر محافظت شده است:</p>
+        <pre class="code-box">options.Conventions.AuthorizeFolder("/Account");
+options.Conventions.AllowAnonymousToPage("/Account/Login");
+options.Conventions.AllowAnonymousToPage("/Account/Register");</pre>
+
+        <table class="table table-bordered mt-3 mb-0">
+            <tbody>
+                <tr>
+                    <th style="width: 220px">نام نمایشی (ClaimTypes.Name)</th>
+                    <td>@User.Identity?.Name</td>
+                </tr>
+                <tr>
+                    <th>نام کاربری (ClaimTypes.NameIdentifier)</th>
+                    <td>@User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value</td>
+                </tr>
+                <tr>
+                    <th>نقش (ClaimTypes.Role)</th>
+                    <td>@string.Join("، ", User.FindAll(System.Security.Claims.ClaimTypes.Role).Select(c => c.Value))</td>
+                </tr>
+                <tr>
+                    <th>وضعیت احراز هویت</th>
+                    <td>@(User.Identity?.IsAuthenticated == true ? "وارد شده ✅" : "وارد نشده ❌")</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

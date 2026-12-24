@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    @* جلسه ۱۲: ViewData برای انتقال عنوان صفحه از Page به Layout استفاده می‌شود *@
+    <title>@ViewData["Title"] - آموزش Razor Pages</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/bootstrap.rtl.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+            <div class="container">
+                <a class="navbar-brand fw-bold" asp-area="" asp-page="/Index">🎓 آموزش Razor Pages</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                        aria-controls="mainNav" aria-expanded="false" aria-label="نمایش منو">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-page="/Index">خانه</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-page="/Products/Index">محصولات (CRUD)</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                درخواست‌ها
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" asp-area="" asp-page="/Requests/Index">فهرست درخواست‌ها</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-page="/Requests/New">ثبت درخواست (چندمرحله‌ای)</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                دموهای آموزشی
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" asp-area="" asp-page="/HandlersDemo">انواع Page Handler</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-page="/ResultsDemo">انواع Resultها</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-page="/ViewDataDemo">ViewData و TempData</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-page="/PartialsDemo">Partial، ViewComponent و TagHelper</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-page="/FiltersDemo">Page Filterها</a></li>
+                                <li><hr class="dropdown-divider" /></li>
+                                <li><a class="dropdown-item" asp-area="" asp-page="/Feedback/Create">Model Binding و اعتبارسنجی</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-page="/Account/Register">اعتبارسنجی از راه دور (PageRemote)</a></li>
+                                <li><hr class="dropdown-divider" /></li>
+                                <li><a class="dropdown-item" asp-area="" asp-page="/Help/Index">مسیریابی پوشه‌ها (/Help)</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-page="/About">درباره دوره (/about-us)</a></li>
+                                <li><a class="dropdown-item" href="/mvc/status">کنترلر MVC در کنار Razor Pages</a></li>
+                            </ul>
+                        </li>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item">
+                                @* جلسه ۱۵: لینک به صفحه داخل Area با asp-area *@
+                                <a class="nav-link" asp-area="Admin" asp-page="/Index">👑 پنل مدیریت (Area)</a>
+                            </li>
+                        }
+                    </ul>
+                    <partial name="_LoginPartial" />
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container py-4 flex-grow-1">
+        @RenderBody()
+    </main>
+
+    <footer class="border-top py-3 mt-auto bg-light">
+        <div class="container d-flex flex-wrap justify-content-between gap-2 small text-muted">
+            <span>دوره آموزشی Razor Pages در ASP.NET Core — پروژه دموی فصل اول</span>
+            <span>ساخته‌شده با ❤️ برای یادگیری ساده‌تر</span>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

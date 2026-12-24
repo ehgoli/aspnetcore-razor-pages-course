@@ -1,0 +1,45 @@
+@page "{id:int}"
+@model RazorPagesDemo.Pages.Products.DeleteModel
+@{
+    ViewData["Title"] = "حذف محصول";
+}
+
+<h1 class="mb-3 text-danger">حذف محصول</h1>
+
+@if (Model.Product is not null)
+{
+    <div class="card border-danger shadow-sm">
+        <div class="card-body">
+            <div class="alert alert-warning mb-3">
+                ⚠️ آیا از حذف محصول <strong>«@Model.Product.Name»</strong> مطمئن هستید؟ این عملیات قابل بازگشت نیست.
+            </div>
+
+            <table class="table table-bordered mb-3">
+                <tbody>
+                    <tr>
+                        <th style="width: 180px">شناسه</th>
+                        <td>@Model.Product.Id</td>
+                    </tr>
+                    <tr>
+                        <th>دسته‌بندی</th>
+                        <td>@Model.Product.Category</td>
+                    </tr>
+                    <tr>
+                        <th>قیمت</th>
+                        <td>@Model.Product.Price.ToString("N0") ریال</td>
+                    </tr>
+                    <tr>
+                        <th>موجودی</th>
+                        <td>@Model.Product.Stock عدد</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            @* جلسه ۲۵: حذف فقط با درخواست POST انجام می‌شود (نه لینک GET) *@
+            <form method="post" class="d-flex gap-2">
+                <button type="submit" class="btn btn-danger">بله، حذف کن</button>
+                <a class="btn btn-outline-secondary" asp-page="Details" asp-route-id="@Model.Product.Id">انصراف</a>
+            </form>
+        </div>
+    </div>
+}

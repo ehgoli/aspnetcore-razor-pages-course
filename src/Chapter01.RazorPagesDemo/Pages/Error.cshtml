@@ -1,0 +1,20 @@
+@page
+@model RazorPagesDemo.Pages.ErrorModel
+@{
+    ViewData["Title"] = "خطای پیش‌بینی‌نشده";
+}
+
+<div class="text-center py-5">
+    <div class="display-1">⚠️</div>
+    <h1 class="text-danger">خطایی در پردازش درخواست رخ داد</h1>
+    <p class="lead">متأسفانه مشکلی در سرور پیش آمد. لطفاً کمی بعد دوباره تلاش کنید.</p>
+
+    @if (Model.ShowRequestId)
+    {
+        <p class="small text-muted">
+            شناسه خطا برای پیگیری: <code>@Model.RequestId</code>
+        </p>
+    }
+
+    <a class="btn btn-primary mt-3" asp-area="" asp-page="/Index">بازگشت به صفحه اصلی</a>
+</div>

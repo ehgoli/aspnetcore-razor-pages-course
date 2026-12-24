@@ -1,0 +1,65 @@
+@page
+@model RazorPagesDemo.Pages.FiltersDemoModel
+@{
+    ViewData["Title"] = "Page Filterها";
+    var message = TempData["Message"] as string;
+}
+
+<h1 class="mb-2">جلسات ۲۷ تا ۲۹: Page Filterها</h1>
+<p class="text-muted">
+    در این صفحه سه نوع فیلتر مختلف اجرا می‌شوند. با ابزار Developer Tools مرورگر (تب Network) هدرهای پاسخ را ببینید.
+</p>
+
+@if (!string.IsNullOrEmpty(message))
+{
+    <div class="alert alert-success">@message</div>
+}
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h6>۱) فیلتر سراسری (Global)</h6>
+                <p class="small text-muted mb-2"><code>GlobalHeaderFilter</code> در <code>Program.cs</code> ثبت شده و روی همه صفحات اجرا می‌شود.</p>
+                <span class="badge bg-secondary">هدر: X-Course-Filter</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h6>۲) فیلتر همزمان (Sync) روی صفحه</h6>
+                <p class="small text-muted mb-2"><code>PageLifecycleFilter</code> با Attribute روی همین PageModel اعمال شده و سه مرحله را در هدر می‌نویسد.</p>
+                <span class="badge bg-secondary">هدر: X-Filter-Lifecycle</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h6>۳) فیلتر Async با تزریق وابستگی</h6>
+                <p class="small text-muted mb-2"><code>PageAuditFilter</code> با <code>ServiceFilter</code> اجرا می‌شود و لاگ و هدر ثبت می‌کند.</p>
+                <span class="badge bg-secondary">هدر: X-Page-Audit</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <h5 class="card-title">چرخه حیات یک Page Filter</h5>
+        <pre class="code-box mb-0">OnPageHandlerSelected  →  بعد از انتخاب Handler، قبل از Model Binding
+OnPageHandlerExecuting →  بعد از Model Binding، قبل از اجرای Handler
+OnPageHandlerExecuted  →  بعد از اجرای Handler، قبل از اجرای Result (رندر صفحه)</pre>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h5 class="card-title">تست اجرای فیلترها روی درخواست POST</h5>
+        <p class="small text-muted">با کلیک روی دکمه، درخواست POST به Handler <code>OnPostPing</code> ارسال می‌شود.</p>
+        <form method="post">
+            <button type="submit" class="btn btn-primary" asp-page-handler="Ping">ارسال درخواست POST</button>
+        </form>
+    </div>
+</div>

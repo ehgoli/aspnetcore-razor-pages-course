@@ -1,0 +1,73 @@
+@page
+@model RazorPagesDemo.Pages.HandlersDemoModel
+@{
+    ViewData["Title"] = "انواع Page Handler";
+}
+
+<h1 class="mb-2">جلسه ۹: آشنایی با Page Handlerها</h1>
+<p class="text-muted">
+    هر فرم می‌تواند با <code>asp-page-handler</code> چند عملیات مختلف را به چند Handler با نام‌های متفاوت وصل کند.
+</p>
+
+@if (!string.IsNullOrEmpty(Model.Message))
+{
+    <div class="alert alert-success">@Model.Message</div>
+}
+
+@if (Model.CurrentHandler != "OnGet")
+{
+    <div class="alert alert-info">
+        Handler اجراشده در این درخواست: <code>@Model.CurrentHandler</code>
+        (نتیجه <code>return Page()</code> بدون Redirect)
+    </div>
+}
+
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">تأیید (Approve)</h5>
+                <p class="small text-muted">فراخوانی <code>OnPostApprove</code> و بازگشت <code>Page()</code> بدون Redirect.</p>
+                <form method="post">
+                    <button type="submit" class="btn btn-success" asp-page-handler="Approve">تأیید</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">رد (Reject)</h5>
+                <p class="small text-muted">فراخوانی <code>OnPostReject</code>، ذخیره پیام در TempData و <code>RedirectToPage()</code>.</p>
+                <form method="post">
+                    <button type="submit" class="btn btn-warning" asp-page-handler="Reject">رد کردن</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">حذف (Delete)</h5>
+                <p class="small text-muted">فراخوانی <code>OnPostDelete</code> و هدایت به صفحه مشخص با <code>RedirectToPage("/HandlersDemo")</code>.</p>
+                <form method="post">
+                    <button type="submit" class="btn btn-danger" asp-page-handler="Delete">حذف</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card mt-4">
+    <div class="card-body">
+        <h6>قانون نام‌گذاری Handlerها</h6>
+        <pre class="code-box mb-0">// در فایل .cshtml.cs
+public IActionResult OnPostApprove() { ... }
+public IActionResult OnPostReject()  { ... }
+public IActionResult OnGetPreview()  { ... }
+
+&lt;!-- در فایل .cshtml --&gt;
+&lt;button asp-page-handler="Approve"&gt;تأیید&lt;/button&gt;
+&lt;!-- خروجی: ارسال فرم به /HandlersDemo?handler=Approve --&gt;</pre>
+    </div>
+</div>

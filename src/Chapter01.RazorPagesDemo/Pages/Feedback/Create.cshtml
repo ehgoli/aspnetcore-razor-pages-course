@@ -1,0 +1,81 @@
+@page
+@model RazorPagesDemo.Pages.Feedback.CreateModel
+@{
+    ViewData["Title"] = "Model Binding و اعتبارسنجی";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h1 class="h4 mb-2">جلسات ۱۶ و ۱۷: Model Binding و ModelState</h1>
+                <p class="text-muted small">
+                    فیلدهای این فرم به‌صورت خودکار به خواص مدل <code>FeedbackInputModel</code> متصل می‌شوند
+                    و قوانین اعتبارسنجی هم در مرورگر (jQuery Validation) و هم در سرور (ModelState) بررسی می‌شوند.
+                </p>
+
+                @if (!string.IsNullOrEmpty(Model.SuccessMessage))
+                {
+                    <div class="alert alert-success">@Model.SuccessMessage</div>
+                }
+
+                <form method="post" novalidate>
+                    @* نمایش همه خطاهای اعتبارسنجی (شامل خطاهای کلی که به فیلد خاصی وصل نیستند) *@
+                    <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Input.FullName" class="form-label"></label>
+                            <input asp-for="Input.FullName" class="form-control" />
+                            <span asp-validation-for="Input.FullName" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Input.Email" class="form-label"></label>
+                            <input asp-for="Input.Email" class="form-control" dir="ltr" />
+                            <span asp-validation-for="Input.Email" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Input.Subject" class="form-label"></label>
+                            <select asp-for="Input.Subject" class="form-select">
+                                <option value="پیشنهاد">پیشنهاد</option>
+                                <option value="انتقاد">انتقاد</option>
+                                <option value="گزارش مشکل">گزارش مشکل</option>
+                                <option value="سؤال">سؤال</option>
+                            </select>
+                            <span asp-validation-for="Input.Subject" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Input.Rating" class="form-label"></label>
+                            <input asp-for="Input.Rating" type="number" min="1" max="5" class="form-control" />
+                            <span asp-validation-for="Input.Rating" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Input.Message" class="form-label"></label>
+                        <textarea asp-for="Input.Message" class="form-control" rows="4" placeholder="حداقل ۱۰ کاراکتر..."></textarea>
+                        <span asp-validation-for="Input.Message" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-check mb-3">
+                        <input asp-for="Input.AcceptRules" class="form-check-input" />
+                        <label asp-for="Input.AcceptRules" class="form-check-label"></label>
+                        <span asp-validation-for="Input.AcceptRules" class="text-danger d-block"></span>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">ارسال بازخورد</button>
+                        <a class="btn btn-outline-secondary" asp-area="" asp-page="/Index">بازگشت</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

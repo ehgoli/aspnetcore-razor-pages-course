@@ -1,0 +1,107 @@
+@page
+@model RazorPagesDemo.Pages.ResultsDemoModel
+@{
+    ViewData["Title"] = "انواع Resultها";
+}
+
+<h1 class="mb-2">جلسه ۱۰: انواع خروجی‌ها (Resultها)</h1>
+<p class="text-muted">
+    روی هر دکمه کلیک کنید تا نوع خروجی Handler را در عمل ببینید. کد هر Handler در فایل
+    <code>ResultsDemo.cshtml.cs</code> قرار دارد.
+</p>
+
+@if (!string.IsNullOrEmpty(Model.Info))
+{
+    <div class="alert alert-info">@Model.Info</div>
+}
+
+<div class="row g-3">
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h6><code>Page()</code> — PageResult</h6>
+                <p class="small text-muted">همین صفحه را دوباره رندر می‌کند.</p>
+                <form method="post">
+                    <button class="btn btn-outline-primary btn-sm" asp-page-handler="StayHere">اجرا</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h6><code>RedirectToPage()</code></h6>
+                <p class="small text-muted">هدایت به فهرست محصولات.</p>
+                <form method="post">
+                    <button class="btn btn-outline-primary btn-sm" asp-page-handler="GoToProducts">اجرا</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h6><code>RedirectToPage</code> با Route Values</h6>
+                <p class="small text-muted">هدایت به <code>/Products/Details/1</code>.</p>
+                <form method="post">
+                    <button class="btn btn-outline-primary btn-sm" asp-page-handler="GoToProductDetails">اجرا</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h6><code>NotFound()</code> — 404</h6>
+                <p class="small text-muted">صفحه سفارشی ۴۰۴ نمایش داده می‌شود.</p>
+                <form method="post">
+                    <button class="btn btn-outline-danger btn-sm" asp-page-handler="NotFound">اجرا</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h6><code>BadRequest()</code> — 400</h6>
+                <p class="small text-muted">صفحه سفارشی ۴۰۰ نمایش داده می‌شود.</p>
+                <form method="post">
+                    <button class="btn btn-outline-danger btn-sm" asp-page-handler="BadRequest">اجرا</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h6><code>Json()</code> — JsonResult</h6>
+                <p class="small text-muted">پاسخ JSON در مرورگر نمایش داده می‌شود.</p>
+                <form method="post">
+                    <button class="btn btn-outline-success btn-sm" asp-page-handler="Json">اجرا</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h6><code>Content()</code> — ContentResult</h6>
+                <p class="small text-muted">متن ساده برمی‌گرداند.</p>
+                <form method="post">
+                    <button class="btn btn-outline-success btn-sm" asp-page-handler="Content">اجرا</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h6><code>StatusCode(418)</code></h6>
+                <p class="small text-muted">کد وضعیت دلخواه؛ صفحه سفارشی «خطای 418».</p>
+                <form method="post">
+                    <button class="btn btn-outline-warning btn-sm" asp-page-handler="Teapot">اجرا</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

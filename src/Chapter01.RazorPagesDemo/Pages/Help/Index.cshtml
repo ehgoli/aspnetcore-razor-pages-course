@@ -1,0 +1,35 @@
+@page
+@model RazorPagesDemo.Pages.Help.IndexModel
+@{
+    ViewData["Title"] = "مسیریابی پوشه‌ها";
+}
+
+<h1 class="mb-2">جلسه ۱۴: ساختار پوشه‌ها و مسیریابی صفحات</h1>
+<p class="text-muted">
+    در Razor Pages، آدرس هر صفحه به‌طور خودکار از روی مسیر فایل نسبت به پوشه <code>Pages</code> ساخته می‌شود.
+</p>
+
+<div class="card shadow-sm mb-3">
+    <div class="card-body">
+        <table class="table table-bordered align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>مسیر فایل</th>
+                    <th>آدرس صفحه</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><code>Pages/Index.cshtml</code></td><td><code>/</code> و <code>/Index</code></td></tr>
+                <tr><td><code>Pages/About.cshtml</code></td><td><code>/About</code></td></tr>
+                <tr><td><code>Pages/Products/Index.cshtml</code></td><td><code>/Products</code> و <code>/Products/Index</code></td></tr>
+                <tr><td><code>Pages/Products/Details.cshtml</code></td><td><code>/Products/Details/{id}</code> (به‌خاطر مسیر سفارشی <code>@@page "{id:int}"</code>)</td></tr>
+                <tr><td><code>Pages/Help/Index.cshtml</code></td><td><code>/Help</code> و <code>/Help/Index</code> ← همین صفحه</td></tr>
+                <tr><td><code>Areas/Admin/Pages/Index.cshtml</code></td><td><code>/Admin</code> و <code>/Admin/Index</code> (جلسه ۱۵)</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="alert alert-info">
+    📌 پوشه <code>Shared</code> استثناست: صفحات داخل <code>Pages/Shared</code> مسیر عمومی ندارند و معمولاً برای Layout و Partial View استفاده می‌شوند.
+</div>

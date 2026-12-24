@@ -1,0 +1,46 @@
+@page
+@model RazorPagesDemo.Pages.AboutModel
+@{
+    ViewData["Title"] = "درباره دوره";
+}
+
+<h1 class="mb-3">درباره دوره Razor Pages</h1>
+<p class="lead">
+    این دوره بر مدل برنامه‌نویسی Razor Pages تمرکز دارد؛ مدلی ساده‌تر و صفحه‌محور برای ساخت
+    برنامه‌های وب در ASP.NET Core که در آن هر صفحه، فایل نمایش (<code>.cshtml</code>) و
+    منطق مربوط به خود (<code>.cshtml.cs</code>) را کنار هم دارد.
+</p>
+
+<div class="row g-3 my-3">
+    <div class="col-md-6">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">مسیرهای این صفحه</h5>
+                <p class="small text-muted">این صفحه با دو آدرس در دسترس است:</p>
+                <ul class="mb-0">
+                    <li><code>/About</code> ← مسیر پیش‌فرض بر اساس نام فایل</li>
+                    <li><code>/about-us</code> ← مسیر سفارشی که با <code>AddPageRoute</code> در <code>Program.cs</code> تعریف شده است</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">این پروژه دمو چه چیزهایی دارد؟</h5>
+                <ul class="mb-0 small">
+                    <li>CRUD محصولات با EF Core و SQLite</li>
+                    <li>فرم چندمرحله‌ای با چند Handler</li>
+                    <li>Page Filterهای سراسری، صفحه‌ای و پوشه‌ای</li>
+                    <li>Area مدیریتی، ورود با کوکی و صفحه ۴۰۳/۴۰۴ سفارشی</li>
+                    <li>نمونه PageRemote برای اعتبارسنجی آنلاین</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="alert alert-info">
+    📂 کد کامل این صفحه در <code>src/Chapter01.RazorPagesDemo/Pages/About.cshtml</code> و توضیح جلسه ۳۰ در
+    <code>docs/chapter-01/30-page-conventions.md</code> قرار دارد.
+</div>
