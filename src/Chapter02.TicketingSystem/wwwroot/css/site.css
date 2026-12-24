@@ -1,0 +1,61 @@
+/* ==========================================================================
+   استایل‌های پروژه سیستم مدیریت تیکت (فصل دوم) — راست‌به‌چپ
+   ========================================================================== */
+body {
+    font-family: Tahoma, "Segoe UI", "Noto Sans Arabic", sans-serif;
+    background-color: #f4f6f9;
+}
+
+.hero {
+    background: linear-gradient(135deg, #1f2937 0%, #0f766e 100%);
+    color: #fff;
+    border-radius: 1.25rem;
+}
+
+.stat-card {
+    border: 0;
+    border-radius: 1rem;
+    transition: transform 0.15s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+}
+
+.ticket-description {
+    white-space: pre-line;
+    line-height: 1.9;
+}
+
+.reply-item {
+    border-right: 4px solid #0d6efd;
+}
+
+.reply-item.internal-note {
+    border-right-color: #dc3545;
+    background-color: #fff5f5;
+}
+
+.reply-item.is-staff {
+    border-right-color: #0f766e;
+}
+
+.avatar-circle {
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    background-color: #e2e8f0;
+    color: #334155;
+}
+
+.table > :not(caption) > * > * {
+    vertical-align: middle;
+}
+
+.page-link {
+    cursor: pointer;
+}

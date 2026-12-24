@@ -1,0 +1,75 @@
+@page "{id:int}"
+@model TicketingSystem.Pages.Tickets.EditModel
+@{
+    ViewData["Title"] = $"ویرایش تیکت #{Model.Ticket.Id}";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h1 class="h3 mb-0">✏️ ویرایش تیکت #@Model.Ticket.Id</h1>
+            <a class="btn btn-link" asp-page="/Tickets/Details" asp-route-id="@Model.Ticket.Id">بازگشت به جزئیات</a>
+        </div>
+
+        @if (Model.Ticket.Status == TicketStatus.Closed && !User.IsInRole("Admin") && !User.IsInRole("Agent"))
+        {
+            <div class="alert alert-warning">این تیکت بسته شده است و قابل ویرایش نیست.</div>
+        }
+
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <form method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger small mb-2"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Input.Title" class="form-label"></label>
+                        <input asp-for="Input.Title" class="form-control" />
+                        <span asp-validation-for="Input.Title" class="text-danger small"></span>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Input.Category" class="form-label"></label>
+                            <select asp-for="Input.Category" class="form-select">
+                                @foreach (var category in Enum.GetValues<TicketCategory>())
+                                {
+                                    <option value="@((int)category)">@category.ToPersian()</option>
+                                }
+                            </select>
+                            <span asp-validation-for="Input.Category" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Input.Priority" class="form-label"></label>
+                            <select asp-for="Input.Priority" class="form-select">
+                                @foreach (var priority in Enum.GetValues<TicketPriority>())
+                                {
+                                    <option value="@((int)priority)">@priority.ToPersian()</option>
+                                }
+                            </select>
+                            <span asp-validation-for="Input.Priority" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Input.Description" class="form-label"></label>
+                        <textarea asp-for="Input.Description" class="form-control" rows="6"></textarea>
+                        <span asp-validation-for="Input.Description" class="text-danger small"></span>
+                    </div>
+
+                    <div class="alert alert-light border small">
+                        💡 وضعیت تیکت و ارجاع آن از صفحه «جزئیات تیکت» و توسط کارشناس/مدیر مدیریت می‌شود.
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">ذخیره تغییرات</button>
+                        <a class="btn btn-outline-secondary" asp-page="/Tickets/Details" asp-route-id="@Model.Ticket.Id">انصراف</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

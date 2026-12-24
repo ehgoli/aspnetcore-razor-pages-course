@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>TicketingSystem</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- جلسه ۲ فصل دوم: EF Core + SQLite برای ذخیره تیکت‌ها و پاسخ‌ها -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.16" />
+  </ItemGroup>
+
+</Project>
