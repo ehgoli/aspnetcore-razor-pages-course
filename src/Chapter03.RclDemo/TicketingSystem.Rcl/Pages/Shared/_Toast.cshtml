@@ -1,0 +1,11 @@
+@model string?
+@* جلسه ۳ فصل سوم: Partial View مشترک برای نمایش پیام موفقیت (Toast)
+   این Partial در کتابخانه RCL قرار دارد و هم صفحات RCL و هم صفحات پروژه میزبان
+   می‌توانند از آن استفاده کنند: <partial name="_Toast" model="Model.Toast" /> *@
+@if (!string.IsNullOrEmpty(Model))
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @Model
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="بستن"></button>
+    </div>
+}

@@ -1,0 +1,43 @@
+@page
+@model TicketingSystem.Rcl.Pages.Help.FaqModel
+@{
+    ViewData["Title"] = "پرسش‌های متداول";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <div>
+        <h1 class="h3 mb-1">❓ پرسش‌های متداول</h1>
+        <p class="text-muted small mb-0">
+            این صفحه از کتابخانه <code>TicketingSystem.Rcl</code> می‌آید و از دو مسیر قابل دسترسی است:
+            <code>/Help/Faq</code> و <code>/faq</code>
+        </p>
+    </div>
+    <a class="btn btn-outline-primary btn-sm" asp-page="/Help/Index">راهنمای کتابخانه</a>
+</div>
+
+<div class="accordion" id="faqAccordion">
+    @foreach (var item in Model.Items.Select((value, index) => (value, index)))
+    {
+        var collapseId = $"faqCollapse{item.index}";
+        <div class="accordion-item faq-item">
+            <h2 class="accordion-header">
+                <button class="accordion-button @(item.index == 0 ? "" : "collapsed")" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#@collapseId"
+                        aria-expanded="@(item.index == 0 ? "true" : "false")" aria-controls="@collapseId">
+                    @item.value.Question
+                </button>
+            </h2>
+            <div id="@collapseId" class="accordion-collapse collapse @(item.index == 0 ? "show" : "")"
+                 data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    @item.value.Answer
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<div class="alert alert-light border small mt-4 mb-0">
+    📄 این صفحه به <code>Pages/Help/Faq.cshtml</code> در پروژه <code>TicketingSystem.Rcl</code> اشاره می‌کند.
+    برای بازنویسی آن، کافی است پروژه میزبان فایل هم‌نامی در پوشه <code>Pages/Help</code> خودش بسازد.
+</div>

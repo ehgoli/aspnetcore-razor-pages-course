@@ -1,0 +1,162 @@
+@page
+@model TicketingSystem.Pages.IndexModel
+@{
+    ViewData["Title"] = "داشبورد";
+    var toast = TempData["Toast"] as string;
+}
+
+@if (!string.IsNullOrEmpty(toast))
+{
+    <div class="alert alert-success">@toast</div>
+}
+
+@if (!User.Identity?.IsAuthenticated ?? true)
+{
+    <section class="hero p-4 p-lg-5 mb-4 shadow-sm">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+                <span class="badge bg-light text-dark mb-3">پروژه عملی فصل دوم</span>
+                <h1 class="fw-bold mb-3">سامانه مدیریت تیکت</h1>
+                <p class="lead mb-4">
+                    تیکت‌های پشتیبانی را ثبت کنید، وضعیت آن‌ها را پیگیری کنید و مکاتبات هر تیکت را در یک جا مدیریت کنید.
+                    این پروژه با Razor Pages، EF Core و SQLite ساخته شده است.
+                </p>
+                <a class="btn btn-light fw-bold px-4" asp-page="/Account/Login">ورود به سامانه</a>
+            </div>
+            <div class="col-lg-5">
+                <div class="bg-white text-dark rounded-4 p-4 shadow">
+                    <h6 class="fw-bold mb-3">👥 کاربران نمونه برای تست</h6>
+                    <ul class="list-unstyled small mb-0">
+                        <li class="mb-2">👑 مدیر: <code>admin</code> / <code>Admin@123</code></li>
+                        <li class="mb-2">🛠️ کارشناس: <code>agent</code> / <code>Agent@123</code></li>
+                        <li class="mb-2">👤 کاربر: <code>user</code> / <code>User@123</code> (سارا محمدی)</li>
+                        <li>👤 کاربر: <code>reza</code> / <code>Reza@123</code> (رضا احمدی)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="row g-3">
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm stat-card">
+                <div class="card-body">
+                    <h5 class="card-title">🎫 مدیریت تیکت‌ها</h5>
+                    <p class="card-text small text-muted">ثبت، ویرایش، حذف، جست‌وجو، فیلتر و صفحه‌بندی تیکت‌ها.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm stat-card">
+                <div class="card-body">
+                    <h5 class="card-title">💬 مکاتبات و پاسخ‌ها</h5>
+                    <p class="card-text small text-muted">پاسخ عمومی و یادداشت داخلی برای کارشناسان، همراه با تغییر وضعیت و ارجاع تیکت.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm stat-card">
+                <div class="card-body">
+                    <h5 class="card-title">🛡️ کنترل دسترسی</h5>
+                    <p class="card-text small text-muted">هر کاربر فقط تیکت‌های خودش را می‌بیند؛ کارشناس و مدیر دسترسی گسترده‌تر دارند.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+        <div>
+            <h1 class="h3 mb-1">سلام @User.Identity!.Name 👋</h1>
+            <p class="text-muted mb-0 small">
+                @(Model.IsStaffMember ? "به‌عنوان کارشناس/مدیر، همه تیکت‌ها را می‌بینید." : "در اینجا خلاصه‌ای از تیکت‌های شما نمایش داده می‌شود.")
+            </p>
+        </div>
+        <a class="btn btn-primary" asp-page="/Tickets/Create">➕ ثبت تیکت جدید</a>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-lg-3">
+            <div class="card shadow-sm stat-card text-center h-100">
+                <div class="card-body">
+                    <div class="fs-2 fw-bold text-primary">@Model.TotalCount</div>
+                    <div class="text-muted small">کل تیکت‌ها</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card shadow-sm stat-card text-center h-100">
+                <div class="card-body">
+                    <div class="fs-2 fw-bold text-success">@Model.OpenCount</div>
+                    <div class="text-muted small">باز (جدید)</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card shadow-sm stat-card text-center h-100">
+                <div class="card-body">
+                    <div class="fs-2 fw-bold text-warning">@Model.InProgressCount</div>
+                    <div class="text-muted small">در حال پیگیری</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card shadow-sm stat-card text-center h-100">
+                <div class="card-body">
+                    <div class="fs-2 fw-bold text-secondary">@Model.ClosedCount</div>
+                    <div class="text-muted small">بسته شده</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-white d-flex justify-content-between align-items-center">
+            <strong>آخرین تیکت‌ها</strong>
+            <a class="small" asp-page="/Tickets/Index">مشاهده همه</a>
+        </div>
+        <div class="card-body p-0">
+            @if (Model.RecentTickets.Count == 0)
+            {
+                <div class="p-4 text-center text-muted">
+                    هنوز تیکتی ثبت نشده است. <a asp-page="/Tickets/Create">اولین تیکت را ثبت کنید</a>.
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0 align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>#</th>
+                                <th>عنوان</th>
+                                <th>ثبت‌کننده</th>
+                                <th>اولویت</th>
+                                <th>وضعیت</th>
+                                <th>پاسخ‌ها</th>
+                                <th>آخرین به‌روزرسانی</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var ticket in Model.RecentTickets)
+                            {
+                                <tr>
+                                    <td>@ticket.Id</td>
+                                    <td>
+                                        <a class="fw-bold text-decoration-none" asp-page="/Tickets/Details" asp-route-id="@ticket.Id">@ticket.Title</a>
+                                    </td>
+                                    <td>@ticket.CreatedByName</td>
+                                    <td><partial name="_PriorityBadge" model="ticket.Priority" /></td>
+                                    <td><partial name="_StatusBadge" model="ticket.Status" /></td>
+                                    <td>@ticket.Replies.Count</td>
+                                    <td class="small text-muted">@ticket.UpdatedAt.ToString("yyyy/MM/dd HH:mm")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+}

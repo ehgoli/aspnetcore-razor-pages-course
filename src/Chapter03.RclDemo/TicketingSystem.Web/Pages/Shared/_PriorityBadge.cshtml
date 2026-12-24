@@ -1,0 +1,12 @@
+@model TicketingSystem.Models.TicketPriority
+@{
+    var cssClass = Model switch
+    {
+        TicketPriority.Low => "bg-light text-dark border",
+        TicketPriority.Medium => "bg-info text-dark",
+        TicketPriority.High => "bg-warning text-dark",
+        TicketPriority.Critical => "bg-danger",
+        _ => "bg-light text-dark"
+    };
+}
+<span class="badge @cssClass">@Model.ToPersian()</span>

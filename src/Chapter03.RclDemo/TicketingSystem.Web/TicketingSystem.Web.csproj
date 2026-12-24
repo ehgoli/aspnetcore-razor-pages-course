@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- نام‌فضاها مثل فصل دوم می‌ماند تا کدهای صفحات بدون تغییر منتقل شوند -->
+    <RootNamespace>TicketingSystem</RootNamespace>
+    <AssemblyName>TicketingSystem.Web</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- جلسه ۲ فصل سوم: ارجاع به کتابخانه RCL؛ به‌جای کپی‌کردن کد، کتابخانه را Reference می‌کنیم -->
+    <ProjectReference Include="..\TicketingSystem.Rcl\TicketingSystem.Rcl.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.16" />
+  </ItemGroup>
+
+</Project>

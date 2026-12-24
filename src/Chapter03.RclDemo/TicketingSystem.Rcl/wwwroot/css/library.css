@@ -1,0 +1,111 @@
+/* ==========================================================================
+   استایل‌های مشترک کتابخانه TicketingSystem.Rcl (جلسه ۵ و ۸ فصل سوم)
+   این فایل در مسیر /_content/TicketingSystem.Rcl/css/library.css سرو می‌شود.
+   استایل‌های پایه رابط کاربری سیستم تیکت که از فصل دوم به کتابخانه منتقل شده‌اند.
+   ========================================================================== */
+
+body {
+    font-family: Tahoma, "Segoe UI", "Noto Sans Arabic", sans-serif;
+    background-color: #f4f6f9;
+}
+
+.hero {
+    background: linear-gradient(135deg, #1f2937 0%, #0f766e 100%);
+    color: #fff;
+    border-radius: 1.25rem;
+}
+
+.stat-card {
+    border: 0;
+    border-radius: 1rem;
+    transition: transform 0.15s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+}
+
+.ticket-description {
+    white-space: pre-line;
+    line-height: 1.9;
+}
+
+.reply-item {
+    border-right: 4px solid #0d6efd;
+}
+
+.reply-item.internal-note {
+    border-right-color: #dc3545;
+    background-color: #fff5f5;
+}
+
+.reply-item.is-staff {
+    border-right-color: #0f766e;
+}
+
+.avatar-circle {
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    background-color: #e2e8f0;
+    color: #334155;
+}
+
+.table > :not(caption) > * > * {
+    vertical-align: middle;
+}
+
+.page-link {
+    cursor: pointer;
+}
+
+/* --- استایل‌های مخصوص صفحات و اجزای کتابخانه RCL --- */
+
+.rcl-badge {
+    background-color: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    font-size: 0.65rem;
+    font-weight: normal;
+}
+
+.rcl-hero {
+    background: linear-gradient(135deg, #0f766e 0%, #155e75 100%);
+    color: #fff;
+    border-radius: 1.25rem;
+}
+
+.rcl-hero code {
+    color: #fff;
+    background-color: rgba(0, 0, 0, 0.2);
+    padding: 0.1rem 0.35rem;
+    border-radius: 0.35rem;
+}
+
+.rcl-card {
+    border: 0;
+    border-radius: 1rem;
+    border-top: 4px solid #0f766e;
+}
+
+.faq-item {
+    border-radius: 0.75rem !important;
+    margin-bottom: 0.5rem;
+    overflow: hidden;
+    border: 1px solid #dee2e6;
+}
+
+.faq-item .accordion-button:not(.collapsed) {
+    background-color: #e6f4f1;
+    color: #0f5132;
+}
+
+/* نشانگر بارگذاری موفق library.js توسط مرورگر */
+html[data-rcl-ready="true"] [data-rcl-status]::after {
+    content: " ✅ library.js بارگذاری شد";
+    font-weight: bold;
+    color: #0f766e;
+}

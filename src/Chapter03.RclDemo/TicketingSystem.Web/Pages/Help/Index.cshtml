@@ -1,0 +1,63 @@
+@page
+@model TicketingSystem.Pages.Help.IndexModel
+@{
+    ViewData["Title"] = "راهنمای سامانه (نسخه پروژه میزبان)";
+}
+
+<div class="alert alert-warning border shadow-sm mb-4">
+    <strong>🔁 این صفحه نسخه پروژه میزبان (TicketingSystem.Web) است!</strong>
+    <div class="small mt-1">
+        کتابخانه <code>TicketingSystem.Rcl</code> نیز صفحه‌ای با همین مسیر (<code>/Help/Index</code>) دارد؛
+        اما چون پروژه میزبان فایل <code>Pages/Help/Index.cshtml</code> خودش را دارد، این نسخه اولویت دارد و نمایش داده می‌شود.
+        برای دیدن نسخه کتابخانه، کافی است این فایل و مدلش را از پروژه میزبان حذف کنید.
+    </div>
+</div>
+
+<div class="host-note mb-4">
+    <h1 class="h4 mb-2">📞 پشتیبانی پروژه میزبان</h1>
+    <p class="mb-1 small">
+        این بخش فقط مخصوص این پروژه است (مثلاً شماره تماس یا ساعات پاسخ‌گویی سازمان) و به همین دلیل در کتابخانه RCL قرار داده نشده است.
+    </p>
+    <div class="small text-muted">
+        تلفن پشتیبانی: ۰۲۱-۱۲۳۴۵۶۷۸ | ایمیل: support@example.com
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-6">
+        <div class="card h-100 shadow-sm rcl-card">
+            <div class="card-body">
+                <h5 class="card-title">📦 کتابخانه RCL متصل‌شده</h5>
+                <p class="mb-1"><strong>نام:</strong> <code>@Model.Library.Name</code></p>
+                <p class="mb-1"><strong>نسخه:</strong> @Model.Library.Version</p>
+                <p class="small text-muted mb-0">@Model.Library.Description</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100 shadow-sm rcl-card">
+            <div class="card-body">
+                <h5 class="card-title">🧩 صفحه‌های کتابخانه که Override نشده‌اند</h5>
+                <p class="small text-muted mb-2">این صفحات مستقیماً از داخل RCL نمایش داده می‌شوند:</p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a class="btn btn-sm btn-primary" asp-page="/Help/Faq">پرسش‌های متداول (/Help/Faq)</a>
+                    <a class="btn btn-sm btn-outline-primary" href="/faq">مسیر سفارشی (/faq)</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header bg-white fw-bold">نحوه کار Override در Razor Pages</div>
+    <div class="card-body">
+        <pre class="code-box mb-0">TicketingSystem.Rcl/
+└── Pages/Help/Index.cshtml          ← نسخه کتابخانه (اولویت دوم)
+TicketingSystem.Web/
+└── Pages/Help/Index.cshtml          ← نسخه پروژه میزبان (اولویت اول و نمایش داده می‌شود)</pre>
+    </div>
+</div>
+
+<p class="small text-muted mt-3 mb-0" data-rcl-status>
+    فایل استایل و اسکریپت این Layout از مسیر <code>/_content/TicketingSystem.Rcl/...</code> بارگذاری می‌شوند.
+</p>

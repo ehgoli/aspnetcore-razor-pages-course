@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - سامانه مدیریت تیکت</title>
+    @* جلسه ۳: Layout مشترک از داخل کتابخانه RCL بارگذاری می‌شود.
+       کتابخانه به Bootstrap نیاز دارد؛ فرض این است که پروژه میزبان آن را فراهم می‌کند. *@
+    <link rel="stylesheet" href="~/lib/bootstrap/bootstrap.rtl.min.css" />
+    @* جلسه ۵: فایل‌های Static کتابخانه از مسیر /_content/{نام اسمبلی}/... سرو می‌شوند *@
+    <link rel="stylesheet" href="/_content/TicketingSystem.Rcl/css/library.css" />
+    @* استایل‌های اختصاصی پروژه میزبان (اختیاری) *@
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+            <div class="container">
+                <a class="navbar-brand fw-bold" asp-area="" asp-page="/Index">
+                    🎫 سامانه تیکت
+                    <span class="badge rcl-badge ms-1">RCL UI</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                        aria-controls="mainNav" aria-expanded="false" aria-label="نمایش منو">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-page="/Index">داشبورد</a>
+                        </li>
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-page="/Tickets/Index">تیکت‌ها</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-page="/Tickets/Create">➕ ثبت تیکت جدید</a>
+                            </li>
+                        }
+                        @* جلسه ۴: این دو صفحه از داخل کتابخانه RCL می‌آیند *@
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-page="/Help/Index">راهنما</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-page="/Help/Faq">پرسش‌های متداول</a>
+                        </li>
+                    </ul>
+                    <ul class="navbar-nav align-items-lg-center gap-lg-2">
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <li class="nav-item">
+                                <span class="navbar-text text-light small">
+                                    👤 @User.Identity.Name
+                                    <span class="badge bg-secondary">@User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value</span>
+                                </span>
+                            </li>
+                            <li class="nav-item">
+                                <form method="post" asp-area="" asp-page="/Account/Logout" class="d-inline">
+                                    <button type="submit" class="btn btn-sm btn-outline-light">خروج</button>
+                                </form>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="btn btn-sm btn-primary" asp-area="" asp-page="/Account/Login">ورود به سامانه</a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container py-4 flex-grow-1">
+        @RenderBody()
+    </main>
+
+    <footer class="border-top py-3 mt-auto bg-light">
+        <div class="container d-flex flex-wrap justify-content-between gap-2 small text-muted">
+            <span>پروژه فصل سوم دوره Razor Pages — استفاده از Razor Class Library</span>
+            <span>Layout و فایل‌های استایل از <code>TicketingSystem.Rcl</code></span>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/bootstrap.bundle.min.js"></script>
+    @* جلسه ۵: فایل JavaScript کتابخانه از مسیر _content سرو می‌شود *@
+    <script src="/_content/TicketingSystem.Rcl/js/library.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

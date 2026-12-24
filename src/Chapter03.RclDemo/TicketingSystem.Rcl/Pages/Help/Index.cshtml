@@ -1,0 +1,62 @@
+@page
+@model TicketingSystem.Rcl.Pages.Help.IndexModel
+@{
+    ViewData["Title"] = "راهنمای کتابخانه RCL";
+}
+
+<div class="rcl-hero p-4 p-lg-5 mb-4 shadow-sm">
+    <span class="badge bg-light text-dark mb-2">صفحه از کتابخانه TicketingSystem.Rcl</span>
+    <h1 class="fw-bold mb-2">راهنمای سامانه تیکت</h1>
+    <p class="mb-0">
+        این صفحه به‌صورت کامل (فایل <code>.cshtml</code> و <code>.cshtml.cs</code>) داخل کتابخانه RCL قرار دارد
+        و بدون کپی‌شدن در پروژه میزبان، از طریق ارجاع پروژه (Project Reference) در دسترس است.
+    </p>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm rcl-card">
+            <div class="card-body">
+                <h5 class="card-title">📦 اطلاعات کتابخانه</h5>
+                <p class="mb-1"><strong>نام:</strong> <code>@Model.Library.Name</code></p>
+                <p class="mb-1"><strong>نسخه:</strong> @Model.Library.Version</p>
+                <p class="small text-muted mb-0">@Model.Library.Description</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm rcl-card">
+            <div class="card-body">
+                <h5 class="card-title">🧩 صفحات کتابخانه</h5>
+                <p class="small text-muted">
+                    صفحات داخل پوشه <code>Pages</code> کتابخانه به‌طور خودکار کشف می‌شوند:
+                </p>
+                <ul class="small mb-0">
+                    <li><code>/Help</code> (همین صفحه)</li>
+                    <li><code>/Help/Faq</code> و مسیر سفارشی <code>/faq</code></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm rcl-card">
+            <div class="card-body">
+                <h5 class="card-title">🎨 فایل‌های Static</h5>
+                <p class="small text-muted mb-1">استایل و اسکریپت کتابخانه از این مسیرها سرو می‌شوند:</p>
+                <ul class="small mb-0">
+                    <li><code>/_content/TicketingSystem.Rcl/css/library.css</code></li>
+                    <li><code>/_content/TicketingSystem.Rcl/js/library.js</code></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex flex-wrap gap-2">
+    <a class="btn btn-primary" asp-page="/Help/Faq">مشاهده پرسش‌های متداول</a>
+    <a class="btn btn-outline-secondary" asp-page="/Index">بازگشت به داشبورد</a>
+</div>
+
+<p class="small text-muted mt-4 mb-0" data-rcl-status>
+    💡 اگر این متن را می‌بینید یعنی صفحه از خود RCL نمایش داده می‌شود؛ اگر پروژه میزبان صفحه هم‌نامی داشته باشد، نسخه میزبان جای این صفحه را می‌گیرد.
+</p>

@@ -1,0 +1,48 @@
+@page "{id:int}"
+@model TicketingSystem.Pages.Tickets.DeleteModel
+@{
+    ViewData["Title"] = $"حذف تیکت #{Model.Ticket.Id}";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="card border-danger shadow-sm">
+            <div class="card-header bg-danger-subtle text-danger-emphasis fw-bold">
+                🗑️ تأیید حذف تیکت (فقط مدیر سیستم)
+            </div>
+            <div class="card-body">
+                <p class="mb-3">آیا از حذف این تیکت مطمئن هستید؟ این عملیات قابل بازگشت نیست.</p>
+
+                <table class="table table-bordered small mb-4">
+                    <tbody>
+                        <tr>
+                            <th style="width: 150px">شماره تیکت</th>
+                            <td>#@Model.Ticket.Id</td>
+                        </tr>
+                        <tr>
+                            <th>عنوان</th>
+                            <td>@Model.Ticket.Title</td>
+                        </tr>
+                        <tr>
+                            <th>ثبت‌کننده</th>
+                            <td>@Model.Ticket.CreatedByName</td>
+                        </tr>
+                        <tr>
+                            <th>وضعیت</th>
+                            <td><partial name="_StatusBadge" model="Model.Ticket.Status" /></td>
+                        </tr>
+                        <tr>
+                            <th>تعداد پاسخ‌ها</th>
+                            <td>@Model.ReplyCount پاسخ (همراه با تیکت حذف می‌شوند)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <form method="post" class="d-flex gap-2">
+                    <button type="submit" class="btn btn-danger">بله، حذف کن</button>
+                    <a class="btn btn-outline-secondary" asp-page="/Tickets/Details" asp-route-id="@Model.Ticket.Id">انصراف</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
