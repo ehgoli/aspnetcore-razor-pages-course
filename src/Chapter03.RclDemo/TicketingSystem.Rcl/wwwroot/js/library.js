@@ -1,7 +1,7 @@
 // ============================================================================
-// جلسه ۵ فصل سوم: فایل JavaScript کتابخانه RCL
-// این فایل در مسیر /_content/TicketingSystem.Rcl/js/library.js سرو می‌شود.
-// کار ساده آن: علامت‌گذاری بارگذاری موفق روی <html> و چاپ پیام در Console مرورگر.
+// Session 5, Chapter 3: RCL library JavaScript file
+// This file is served at /_content/TicketingSystem.Rcl/js/library.js.
+// Its simple job: flag successful loading on <html> and log a message to the browser console.
 // ============================================================================
 (function () {
     "use strict";

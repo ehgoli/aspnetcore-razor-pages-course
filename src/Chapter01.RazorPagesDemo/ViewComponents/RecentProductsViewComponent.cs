@@ -5,11 +5,11 @@ using RazorPagesDemo.Data;
 namespace RazorPagesDemo.ViewComponents;
 
 // ============================================================================
-// جلسه ۱۳: View Component برای نمایش جدیدترین محصولات
-// تفاوت با Partial View:
-//   - Partial View فقط یک قطعه HTML است و داده را از صفحه می‌گیرد.
-//   - View Component خودش منطق و واکشی داده را دارد و می‌تواند وابستگی (DI) بگیرد.
-// نمای پیش‌فرض این View Component در مسیر زیر قرار دارد:
+// Session 13: View Component for displaying the newest products
+// Difference from a Partial View:
+//   - A Partial View is just an HTML fragment and gets its data from the page.
+//   - A View Component has its own logic and data fetching and can take dependencies (DI).
+// The default view of this View Component is located at this path:
 //   Pages/Shared/Components/RecentProducts/Default.cshtml
 // ============================================================================
 public class RecentProductsViewComponent : ViewComponent
@@ -29,7 +29,7 @@ public class RecentProductsViewComponent : ViewComponent
             .Take(count)
             .ToListAsync();
 
-        // مقدار پیش‌فرض View() یعنی نمای Default.cshtml در پوشه Components/RecentProducts
+        // The default View() means the Default.cshtml view in the Components/RecentProducts folder
         return View(products);
     }
 }

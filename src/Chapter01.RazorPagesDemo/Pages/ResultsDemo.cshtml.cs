@@ -4,13 +4,13 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 namespace RazorPagesDemo.Pages;
 
 // ============================================================================
-// جلسه ۱۰: انواع خروجی‌ها (Resultها) در ASP.NET Core
-// هر Handler در PageModel می‌تواند یک IActionResult برمی‌گرداند؛ از Page()
-// و RedirectToPage() گرفته تا NotFound()، BadRequest()، Json() و ...
+// Session 10: Types of results in ASP.NET Core
+// Each handler in a PageModel can return an IActionResult; from Page()
+// and RedirectToPage() to NotFound(), BadRequest(), Json(), etc.
 // ============================================================================
 public class ResultsDemoModel : PageModel
 {
-    // پیام نمایشی وقتی همان صفحه بدون Redirect دوباره رندر می‌شود
+    // Demo message shown when the same page is rendered again without a Redirect
     public string? Info { get; private set; }
 
     public void OnGet()
@@ -28,13 +28,13 @@ public class ResultsDemoModel : PageModel
     public IActionResult OnPostGoToProductDetails() =>
         RedirectToPage("/Products/Details", new { id = 1 });
 
-    // NotFoundResult → کد وضعیت 404؛ با UseStatusCodePagesWithReExecute صفحه سفارشی ۴۰۴ نمایش داده می‌شود.
+    // NotFoundResult → status code 404; with UseStatusCodePagesWithReExecute, the custom 404 page is displayed.
     public IActionResult OnPostNotFound() => NotFound();
 
-    // BadRequestResult → کد وضعیت 400
+    // BadRequestResult → status code 400
     public IActionResult OnPostBadRequest() => BadRequest();
 
-    // JsonResult → برگرداندن JSON (مثلاً برای فراخوانی با AJAX)
+    // JsonResult → return JSON (e.g., for AJAX calls)
     public IActionResult OnPostJson() => new JsonResult(new
     {
         message = "سلام از JsonResult!",
@@ -42,9 +42,9 @@ public class ResultsDemoModel : PageModel
         time = DateTime.Now.ToString("HH:mm:ss")
     });
 
-    // ContentResult → برگرداندن متن ساده
+    // ContentResult → return plain text
     public IActionResult OnPostContent() => Content("این متن با ContentResult برگردانده شد.");
 
-    // StatusCodeResult → هر کد وضعیت دلخواه (اینجا 418 به‌عنوان نمونه)
+    // StatusCodeResult → any custom status code (here 418 as an example)
     public IActionResult OnPostTeapot() => StatusCode(StatusCodes.Status418ImATeapot);
 }

@@ -6,7 +6,7 @@ using RazorPagesDemo.Models;
 namespace RazorPagesDemo.Pages;
 
 // ============================================================================
-// جلسه ۱۳: نمایش Partial View، View Component و Tag Helper در یک صفحه
+// Session 13: Demonstrating Partial View, View Component, and Tag Helper on one page
 // ============================================================================
 public class PartialsDemoModel : PageModel
 {

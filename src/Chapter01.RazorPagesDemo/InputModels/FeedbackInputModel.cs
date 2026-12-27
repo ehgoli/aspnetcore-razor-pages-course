@@ -3,9 +3,9 @@ using System.ComponentModel.DataAnnotations;
 namespace RazorPagesDemo.InputModels;
 
 // ============================================================================
-// جلسات ۱۶ و ۱۷: مدل ورودی فرم بازخورد
-// نکته: به‌جای Binding مستقیم به موجودیت دیتابیس، از یک Input Model استفاده
-// می‌کنیم تا فقط فیلدهای موردنیاز فرم قابل ارسال باشند (جلوگیری از Overposting).
+// Sessions 16 and 17: Input model for the feedback form
+// Note: Instead of binding directly to the database entity, we use an Input Model
+// so that only the form's required fields can be submitted (preventing Overposting).
 // ============================================================================
 public class FeedbackInputModel : IValidatableObject
 {
@@ -36,7 +36,7 @@ public class FeedbackInputModel : IValidatableObject
     [Display(Name = "قوانین دوره را می‌پذیرم")]
     public bool AcceptRules { get; set; }
 
-    // اعتبارسنجی سفارشی در سطح کل مدل (IValidatableObject)
+    // Custom validation at the whole-model level (IValidatableObject)
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {
         if (!string.IsNullOrWhiteSpace(Message) &&

@@ -3,25 +3,25 @@ using Microsoft.AspNetCore.Mvc.Filters;
 namespace RazorPagesDemo.Filters;
 
 // ============================================================================
-// جلسات ۲۷ تا ۲۹: یک Page Filter سراسری (Global) از نوع Async
-// این فیلتر در Program.cs با AddMvcOptions برای «همه صفحات» ثبت شده است.
-// کار آن اضافه کردن یک هدر به پاسخ است تا در ابزار Developer Tools دیده شود.
+// Sessions 27 to 29: A global Page Filter (Global) of type Async
+// This filter is registered in Program.cs with AddMvcOptions for "all pages".
+// Its job is to add a header to the response so it can be seen in Developer Tools.
 // ============================================================================
 public class GlobalHeaderFilter : IAsyncPageFilter
 {
-    // این متد بعد از انتخاب Handler و قبل از Model Binding اجرا می‌شود.
+    // This method runs after handler selection and before model binding.
     public Task OnPageHandlerSelectionAsync(PageHandlerSelectedContext context)
     {
         return Task.CompletedTask;
     }
 
-    // این متد دور اجرای Handler را احاطه می‌کند:
-    // کد قبل از next() قبل از Handler و کد بعد از next() بعد از Handler اجرا می‌شود.
+    // This method surrounds handler execution:
+    // Code before next() runs before the handler, and code after next() runs after the handler.
     public async Task OnPageHandlerExecutionAsync(PageHandlerExecutingContext context, PageHandlerExecutionDelegate next)
     {
         context.HttpContext.Response.Headers["X-Course-Filter"] = "GlobalHeaderFilter";
 
-        // فراخوانی ادامه خط لوله (در نهایت خود Handler صفحه اجرا می‌شود)
+        // Call the next middleware in the pipeline (eventually the page handler itself runs)
         await next();
     }
 }

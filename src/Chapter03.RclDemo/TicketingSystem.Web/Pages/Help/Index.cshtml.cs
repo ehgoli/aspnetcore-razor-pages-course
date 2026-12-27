@@ -4,12 +4,12 @@ using TicketingSystem.Rcl;
 namespace TicketingSystem.Pages.Help;
 
 // ============================================================================
-// جلسه ۶ فصل سوم: بازنویسی (Override) صفحه کتابخانه در پروژه میزبان
-//   - در کتابخانه RCL صفحه‌ای با همان مسیر /Help/Index وجود دارد.
-//   - چون پروژه میزبان هم فایل Pages/Help/Index.cshtml را دارد، نسخه میزبان
-//     در زمان اجرا جایگزین نسخه کتابخانه می‌شود؛ بدون نیاز به تغییر کد RCL!
-//   - برای Override کافی است فقط فایل .cshtml را در پوشه هم‌نام بسازیم
-//     (PageModel هم می‌تواند مخصوص خود پروژه میزبان باشد).
+// Session 6 of Chapter 3: Overriding the library page in the host project
+//   - The RCL library has a page at the same path, /Help/Index.
+//   - Because the host project also has a Pages/Help/Index.cshtml file, the host version
+//     replaces the library version at runtime; without changing any RCL code!
+//   - To override, you only need to create a .cshtml file in a folder with the same name
+//     (the PageModel can also be specific to the host project).
 // ============================================================================
 public class IndexModel : PageModel
 {

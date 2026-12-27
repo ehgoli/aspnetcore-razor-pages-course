@@ -3,9 +3,9 @@ using System.ComponentModel.DataAnnotations;
 namespace RazorPagesDemo.Models;
 
 // ============================================================================
-// جلسه ۲۰: موجودیت محصول برای بخش CRUD (ایجاد، خواندن، ویرایش، حذف)
-// ویژگی‌های (Attribute) DataAnnotations هم برای اعتبارسنجی سمت سرور و هم
-// برای ساخت خودکار پیام‌های اعتبارسنجی سمت کاربر (jQuery Validation) استفاده می‌شوند.
+// Session 20: Product entity for the CRUD section (Create, Read, Update, Delete)
+// DataAnnotations attributes are used both for server-side validation and
+// to automatically generate client-side validation messages (jQuery Validation).
 // ============================================================================
 public class Product
 {
@@ -21,7 +21,7 @@ public class Product
     [Display(Name = "دسته‌بندی")]
     public string Category { get; set; } = string.Empty;
 
-    // قیمت به ریال و از نوع long است تا با SQLite سازگاری کامل داشته باشد.
+    // Price is in Rials and of type long for full compatibility with SQLite.
     [Range(1000, 1000000000, ErrorMessage = "قیمت باید بین ۱٬۰۰۰ تا ۱٬۰۰۰٬۰۰۰٬۰۰۰ ریال باشد.")]
     [Display(Name = "قیمت (ریال)")]
     public long Price { get; set; }

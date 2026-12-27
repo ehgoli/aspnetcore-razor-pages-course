@@ -7,11 +7,11 @@ using TicketingSystem.Models;
 namespace TicketingSystem.Pages.Tickets;
 
 // ============================================================================
-// جلسه ۵: فهرست تیکت‌ها همراه با جست‌وجو، فیلتر، صفحه‌بندی و کنترل دسترسی
-//   - کاربر عادی فقط تیکت‌های خودش را می‌بیند.
-//   - کارشناس و مدیر همه تیکت‌ها را می‌بینند.
-//   - فیلترها با Query String و BindProperty(SupportsGet = true) دریافت می‌شوند.
-//   - این صفحه از طریق Convention در Program.cs به TicketActivityFilter مجهز است.
+// Session 5: Ticket list with search, filtering, pagination, and access control
+//   - Regular users only see their own tickets.
+//   - Agents and admins see all tickets.
+//   - Filters are received via the query string and BindProperty(SupportsGet = true).
+//   - This page is equipped with TicketActivityFilter via a convention in Program.cs.
 // ============================================================================
 public class IndexModel : BasePageModel
 {
@@ -24,7 +24,7 @@ public class IndexModel : BasePageModel
         _db = db;
     }
 
-    // جلسه ۶: مقادیر فیلتر از Query String خوانده می‌شوند (SupportsGet = true)
+    // Session 6: Filter values are read from the query string (SupportsGet = true)
     [BindProperty(SupportsGet = true)]
     public string? Search { get; set; }
 
@@ -43,16 +43,16 @@ public class IndexModel : BasePageModel
 
     public async Task OnGetAsync()
     {
-        // ۱) شروع Query: همیشه AsNoTracking چون فقط خواندن است
+        // 1) Start the query: always AsNoTracking since this is read-only
         var query = _db.Tickets.AsNoTracking().AsQueryable();
 
-        // ۲) محدودسازی بر اساس نقش: کاربر عادی فقط تیکت‌های خودش
+        // 2) Restrict by role: regular users only see their own tickets
         if (!IsStaff)
         {
             query = query.Where(t => t.CreatedBy == UserName);
         }
 
-        // ۳) جست‌وجو در عنوان و توضیحات (و شماره تیکت اگر عدد وارد شود)
+        // 3) Search in title and description (and ticket ID if a number is entered)
         if (!string.IsNullOrWhiteSpace(Search))
         {
             var term = Search.Trim();
@@ -71,7 +71,7 @@ public class IndexModel : BasePageModel
             }
         }
 
-        // ۴) فیلتر وضعیت و اولویت
+        // 4) Filter by status and priority
         if (Status.HasValue)
         {
             query = query.Where(t => t.Status == Status.Value);
@@ -82,11 +82,11 @@ public class IndexModel : BasePageModel
             query = query.Where(t => t.Priority == Priority.Value);
         }
 
-        // ۵) محاسبه تعداد کل و تعداد صفحات
+        // 5) Calculate the total count and number of pages
         TotalCount = await query.CountAsync();
         TotalPages = (int)Math.Ceiling(TotalCount / (double)PageSize);
 
-        // اگر شماره صفحه خارج از محدوده بود، اصلاح می‌کنیم.
+        // If the page number is out of range, clamp it.
         if (PageNumber < 1)
         {
             PageNumber = 1;
@@ -96,7 +96,7 @@ public class IndexModel : BasePageModel
             PageNumber = TotalPages;
         }
 
-        // ۶) واکشی همان صفحه (Skip/Take)
+        // 6) Fetch that page (Skip/Take)
         Tickets = await query
             .Include(t => t.Replies)
             .OrderByDescending(t => t.UpdatedAt)

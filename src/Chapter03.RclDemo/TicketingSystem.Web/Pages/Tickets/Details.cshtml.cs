@@ -8,12 +8,12 @@ using TicketingSystem.Models;
 namespace TicketingSystem.Pages.Tickets;
 
 // ============================================================================
-// جلسه ۷: جزئیات تیکت + مکاتبات + چند Handler در یک صفحه
-//   Handlerهای این صفحه:
-//     OnPostReplyAsync        → ثبت پاسخ یا یادداشت داخلی (کاربر، کارشناس، مدیر)
-//     OnPostChangeStatusAsync → تغییر وضعیت و ارجاع تیکت (فقط کارشناس و مدیر)
-//   کنترل دسترسی: کاربر عادی فقط تیکت‌های خودش را می‌بیند؛ در غیر این صورت Forbid (۴۰۳).
-//   یادداشت‌های داخلی (IsInternalNote) هرگز برای کاربر عادی نمایش داده نمی‌شوند.
+// Session 7: Ticket details + correspondence + multiple Handlers on one page
+//   Handlers on this page:
+//     OnPostReplyAsync        → submit a reply or internal note (user, agent, admin)
+//     OnPostChangeStatusAsync → change ticket status and assignment (agents and admins only)
+//   Access control: regular users only see their own tickets; otherwise Forbid (403).
+//   Internal notes (IsInternalNote) are never shown to regular users.
 // ============================================================================
 public class DetailsModel : BasePageModel
 {
@@ -26,7 +26,7 @@ public class DetailsModel : BasePageModel
 
     public Ticket Ticket { get; private set; } = default!;
 
-    // پاسخ‌هایی که کاربر جاری اجازه دیدنشان را دارد
+    // Replies the current user is allowed to see
     public List<TicketReply> VisibleReplies { get; private set; } = [];
 
     [BindProperty]
@@ -35,7 +35,7 @@ public class DetailsModel : BasePageModel
     [TempData]
     public string? Toast { get; set; }
 
-    // برای استفاده در View: آیا کاربر جاری کارشناس یا مدیر است؟
+    // For use in the View: is the current user an agent or admin?
     public bool CanManage => IsStaff;
 
     public bool CanEdit => Ticket is not null && (IsStaff || (Ticket.CreatedBy == UserName && Ticket.Status != TicketStatus.Closed));
@@ -58,7 +58,7 @@ public class DetailsModel : BasePageModel
         return Page();
     }
 
-    // Handler ۱: ثبت پاسخ جدید (یا یادداشت داخلی برای کارشناس/مدیر)
+    // Handler 1: submit a new reply (or an internal note for agents/admins)
     public async Task<IActionResult> OnPostReplyAsync(int id)
     {
         var ticket = await FindTicketAsync(id);
@@ -72,7 +72,7 @@ public class DetailsModel : BasePageModel
             return Forbid();
         }
 
-        // کاربر عادی حتی اگر فیلد یادداشت داخلی را دستکاری کند، نمی‌تواند یادداشت داخلی ثبت کند.
+        // Even if a regular user tampers with the internal note field, they cannot submit an internal note.
         if (!IsStaff)
         {
             ReplyInput.IsInternalNote = false;
@@ -102,7 +102,7 @@ public class DetailsModel : BasePageModel
 
         _db.TicketReplies.Add(reply);
 
-        // به‌روزرسانی وضعیت بر اساس پاسخ‌دهنده
+        // Update the status based on who replied
         if (IsStaff && !reply.IsInternalNote && ticket.Status == TicketStatus.Open)
         {
             ticket.Status = TicketStatus.InProgress;
@@ -119,7 +119,7 @@ public class DetailsModel : BasePageModel
         return RedirectToPage(new { id });
     }
 
-    // Handler ۲: تغییر وضعیت و ارجاع تیکت (فقط کارشناس و مدیر)
+    // Handler 2: change ticket status and assignment (agents and admins only)
     public async Task<IActionResult> OnPostChangeStatusAsync(int id, TicketStatus status, string? assignedTo)
     {
         var ticket = await FindTicketAsync(id);
@@ -138,9 +138,9 @@ public class DetailsModel : BasePageModel
             return Forbid();
         }
 
-        // این صفحه چند فرم دارد؛ خطاهای اعتبارسنجی فرم «پاسخ» (ReplyInput) نباید روی فرم
-        // «تغییر وضعیت» اثر بگذارد. چون مقادیر پارامترهای همین Handler قبلاً Binding شده‌اند،
-        // ModelState را پاک می‌کنیم و اعتبارسنجی را خودمان انجام می‌دهیم.
+        // This page has multiple forms; validation errors from the "Reply" form (ReplyInput) must not
+        // affect the "Change Status" form. Since this Handler's parameter values are already bound,
+        // we clear ModelState and perform validation ourselves.
         ModelState.Clear();
 
         if (!Enum.IsDefined(typeof(TicketStatus), status))

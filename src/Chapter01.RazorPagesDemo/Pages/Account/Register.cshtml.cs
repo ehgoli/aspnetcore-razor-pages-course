@@ -6,9 +6,9 @@ using RazorPagesDemo.Services;
 namespace RazorPagesDemo.Pages.Account;
 
 // ============================================================================
-// جلسه ۱۸: اعتبارسنجی سمت کاربر (Remote Validation) با PageRemoteAttribute
-// وقتی کاربر نام کاربری را در فرم وارد می‌کند، jQuery Validation بدون ارسال کل فرم
-// یک درخواست POST به Handler مشخص‌شده (CheckUserName) می‌فرستد و آزاد بودن نام را می‌پرسد.
+// Session 18: Client-side validation (Remote Validation) with PageRemoteAttribute
+// When the user enters a username in the form, jQuery Validation sends
+// a POST request to the specified handler (CheckUserName) without submitting the whole form, asking if the name is available.
 // ============================================================================
 public class RegisterModel : PageModel
 {
@@ -19,8 +19,8 @@ public class RegisterModel : PageModel
         _users = users;
     }
 
-    // جلسه ۱۸: نام کاربری مستقیماً روی PageModel تعریف شده تا نام فیلد ارسالی
-    // با پارامتر Handler (userName) هم‌خوانی داشته باشد.
+    // Session 18: The username is defined directly on the PageModel so that the sent field name
+    // matches the handler parameter (userName).
     [BindProperty]
     [Required(ErrorMessage = "نام کاربری را وارد کنید.")]
     [StringLength(20, MinimumLength = 3, ErrorMessage = "نام کاربری باید بین ۳ تا ۲۰ کاراکتر باشد.")]
@@ -68,20 +68,20 @@ public class RegisterModel : PageModel
 
     public IActionResult OnPost()
     {
-        // اعتبارسنجی کامل سمت سرور (شامل قانون Compare و PageRemote)
+        // Full server-side validation (including the Compare rule and PageRemote)
         if (!ModelState.IsValid)
         {
             return Page();
         }
 
-        // در این دمو ثبت‌نام واقعی انجام نمی‌شود؛ فقط می‌خواهیم PageRemote را ببینیم.
+        // This demo does not perform real registration; we just want to see PageRemote in action.
         SuccessMessage = $"نام کاربری «{UserName}» آزاد است و همه فیلدها معتبر هستند. (این صفحه فقط دموی PageRemote است)";
         return RedirectToPage();
     }
 
-    // Handler ای که PageRemote برای بررسی آنلاین نام کاربری صدا می‌زند.
-    // نام متد: OnPost + نام PageHandler → OnPostCheckUserName
-    // خروجی: true یعنی مقدار معتبر است؛ false یعنی خطا (پیام ErrorMessage نمایش داده می‌شود).
+    // The handler that PageRemote calls to check the username online.
+    // Method name: OnPost + PageHandler name → OnPostCheckUserName
+    // Return value: true means the value is valid; false means an error (the ErrorMessage is displayed).
     public JsonResult OnPostCheckUserName(string userName)
     {
         var isAvailable = !_users.IsUserNameTaken(userName ?? string.Empty);

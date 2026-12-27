@@ -3,10 +3,10 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 namespace RazorPagesDemo.Pages.Help;
 
 // ============================================================================
-// جلسه ۱۴: ساختار پوشه‌ها و مسیریابی صفحات
-// این فایل در مسیر Pages/Help/Index.cshtml قرار دارد؛ بنابراین آدرس آن:
-//   /Help        (چون نام فایل Index است، در آدرس حذف می‌شود)
-//   /Help/Index  (این آدرس هم کار می‌کند)
+// Session 14: Folder structure and page routing
+// This file is located at Pages/Help/Index.cshtml; therefore its URL is:
+//   /Help        (because the file is named Index, it is omitted from the URL)
+//   /Help/Index  (this URL also works)
 // ============================================================================
 public class IndexModel : PageModel
 {

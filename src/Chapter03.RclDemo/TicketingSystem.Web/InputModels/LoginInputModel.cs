@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations;
 namespace TicketingSystem.InputModels;
 
 // ============================================================================
-// جلسه ۴: مدل ورودی فرم ورود
+// Session 4: Login form input model
 // ============================================================================
 public class LoginInputModel
 {

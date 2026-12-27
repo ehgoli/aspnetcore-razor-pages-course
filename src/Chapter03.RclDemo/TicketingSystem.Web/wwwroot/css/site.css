@@ -1,13 +1,13 @@
 /* ==========================================================================
-   استایل‌های اختصاصی پروژه میزبان (TicketingSystem.Web) — فصل سوم
+   Styles specific to the host project (TicketingSystem.Web) — Chapter 3
    --------------------------------------------------------------------------
-   بیشتر استایل‌های مشترک رابط کاربری (کارت‌ها، Badgeها، مکالمات و ...) به
-   کتابخانه TicketingSystem.Rcl منتقل شده‌اند و در مسیر
-   /_content/TicketingSystem.Rcl/css/library.css قرار دارند.
-   این فایل فقط برای استایل‌های مخصوص خود پروژه میزبان است.
+   Most shared UI styles (cards, badges, conversations, etc.) have been moved to
+   the TicketingSystem.Rcl library and are located at
+   /_content/TicketingSystem.Rcl/css/library.css.
+   This file is only for styles specific to the host project itself.
    ========================================================================== */
 
-/* نمونه: استایل اختصاصی پیام‌های پروژه میزبان */
+/* Example: custom style for the host project's messages */
 .host-note {
     border-right: 4px solid #0d6efd;
     background-color: #eef5ff;

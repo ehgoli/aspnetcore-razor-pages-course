@@ -6,10 +6,10 @@ using RazorPagesDemo.Data;
 namespace RazorPagesDemo.Areas.Admin.Pages;
 
 // ============================================================================
-// جلسه ۱۵: صفحات Area — ساختار پوشه: Areas/Admin/Pages
-//   آدرس این صفحه: /Admin  یا  /Admin/Index
-// جلسه ۳۱: با Attribute [Authorize(Roles = "Admin")] فقط مدیران به این صفحه دسترسی دارند.
-//   کاربر عادی (نقش User) به صفحه AccessDenied با کد ۴۰۳ هدایت می‌شود.
+// Session 15: Area pages — folder structure: Areas/Admin/Pages
+//   URL of this page: /Admin  or  /Admin/Index
+// Session 31: With the [Authorize(Roles = "Admin")] attribute, only admins can access this page.
+//   A regular user (User role) is redirected to the AccessDenied page with code 403.
 // ============================================================================
 [Authorize(Roles = "Admin")]
 public class IndexModel : PageModel

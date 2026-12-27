@@ -4,37 +4,37 @@ using Microsoft.AspNetCore.Razor.TagHelpers;
 namespace RazorPagesDemo.TagHelpers;
 
 // ============================================================================
-// جلسه ۱۳: یک Tag Helper سفارشی برای نمایش نوار پیشرفت (Progress Bar)
-// نحوه استفاده در صفحه:
-//   <progress-bar value="75" max="100" label="پیشرفت دوره" color="success"></progress-bar>
-// فعال‌سازی این Tag Helper در فایل Pages/_ViewImports.cshtml انجام شده است:
+// Session 13: A custom Tag Helper for displaying a Progress Bar
+// Usage in a page:
+//   <progress-bar value="75" max="100" label="Course progress" color="success"></progress-bar>
+// This Tag Helper is enabled in the Pages/_ViewImports.cshtml file:
 //   @addTagHelper *, RazorPagesDemo
 // ============================================================================
 [HtmlTargetElement("progress-bar")]
 public class ProgressBarTagHelper : TagHelper
 {
-    // مقدار فعلی
+    // Current value
     public int Value { get; set; }
 
-    // بیشترین مقدار
+    // Maximum value
     public int Max { get; set; } = 100;
 
-    // برچسب نمایش داده شده در بالای نوار
+    // Label displayed above the bar
     public string Label { get; set; } = string.Empty;
 
-    // رنگ Bootstrap: success، primary، warning، danger و ...
+    // Bootstrap color: success, primary, warning, danger, etc.
     public string Color { get; set; } = "success";
 
     public override void Process(TagHelperContext context, TagHelperOutput output)
     {
-        // تگ سفارشی <progress-bar> را به یک <div> استاندارد Bootstrap تبدیل می‌کنیم.
+        // Convert the custom <progress-bar> tag into a standard Bootstrap <div>.
         output.TagName = "div";
         output.TagMode = TagMode.StartTagAndEndTag;
         output.Attributes.SetAttribute("class", "mb-3");
 
         var percent = Max <= 0 ? 0 : Math.Clamp((int)Math.Round(Value * 100.0 / Max), 0, 100);
 
-        // HtmlEncoder برای جلوگیری از تزریق کد (XSS) در مقادیر ورودی استفاده می‌شود.
+        // HtmlEncoder is used to prevent code injection (XSS) in input values.
         var safeLabel = HtmlEncoder.Default.Encode(Label);
         var safeColor = HtmlEncoder.Default.Encode(Color);
 

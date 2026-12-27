@@ -9,10 +9,10 @@ using TicketingSystem.Services;
 namespace TicketingSystem.Pages.Account;
 
 // ============================================================================
-// جلسه ۴: ورود کاربر با Cookie Authentication
-//   - کاربران نمونه از DemoUserStore خوانده می‌شوند (admin / agent / user / reza)
-//   - پس از ورود موفق، Claimهای Name، NameIdentifier و Role ساخته می‌شوند.
-//   - در Program.cs صفحه Login از طریق Convention برای مهمان‌ها باز است.
+// Session 4: User sign-in with Cookie Authentication
+//   - Demo users are loaded from DemoUserStore (admin / agent / user / reza)
+//   - After a successful sign-in, the Name, NameIdentifier, and Role claims are created.
+//   - In Program.cs, the Login page is open to guests via a convention.
 // ============================================================================
 public class LoginModel : PageModel
 {
@@ -49,7 +49,7 @@ public class LoginModel : PageModel
         var user = _users.Validate(Input.UserName, Input.Password);
         if (user is null)
         {
-            // خطای عمومی: مشخص نمی‌کنیم نام کاربری اشتباه است یا رمز عبور (نکته امنیتی)
+            // Generic error: we do not reveal whether the username or the password is wrong (security practice)
             ModelState.AddModelError(string.Empty, "نام کاربری یا رمز عبور اشتباه است.");
             return Page();
         }
@@ -71,7 +71,7 @@ public class LoginModel : PageModel
 
         TempData["Toast"] = $"خوش آمدید، {user.DisplayName}!";
 
-        // جلوگیری از Open Redirect: فقط آدرس‌های محلی همین سایت مجاز هستند.
+        // Prevent open redirects: only local URLs on this site are allowed.
         if (!string.IsNullOrEmpty(ReturnUrl) && Url.IsLocalUrl(ReturnUrl))
         {
             return LocalRedirect(ReturnUrl);

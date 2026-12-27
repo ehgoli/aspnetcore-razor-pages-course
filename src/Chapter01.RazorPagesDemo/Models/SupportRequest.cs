@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace RazorPagesDemo.Models;
 
-// اولویت درخواست پشتیبانی (جلسه ۲۶: فرم چندمرحله‌ای)
+// Support request priority (Session 26: multi-step form)
 public enum RequestPriority
 {
     Low = 1,
@@ -10,7 +10,7 @@ public enum RequestPriority
     High = 3
 }
 
-// وضعیت درخواست
+// Request status
 public enum RequestStatus
 {
     Pending = 1,
@@ -19,7 +19,7 @@ public enum RequestStatus
 }
 
 // ============================================================================
-// جلسه ۲۶: درخواست پشتیبانی که در فرم چندمرحله‌ای ثبت می‌شود.
+// Session 26: Support request submitted through the multi-step form.
 // ============================================================================
 public class SupportRequest
 {
@@ -53,7 +53,7 @@ public class SupportRequest
     public string CreatedBy { get; set; } = string.Empty;
 }
 
-// نمایش فارسی مقادیر Enum در صفحات (برای خوانایی بهتر رابط کاربری)
+// Persian display names for Enum values on pages (for better UI readability)
 public static class RequestEnumExtensions
 {
     public static string ToPersian(this RequestPriority priority) => priority switch

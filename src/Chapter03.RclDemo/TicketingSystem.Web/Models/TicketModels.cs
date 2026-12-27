@@ -2,16 +2,16 @@ using System.ComponentModel.DataAnnotations;
 
 namespace TicketingSystem.Models;
 
-// وضعیت تیکت
+// Ticket status
 public enum TicketStatus
 {
-    Open = 1,           // باز / جدید
-    InProgress = 2,     // در حال بررسی
-    WaitingForUser = 3, // در انتظار پاسخ کاربر
-    Closed = 4          // بسته شده
+    Open = 1,           // Open / New
+    InProgress = 2,     // In progress
+    WaitingForUser = 3, // Waiting for the user's reply
+    Closed = 4          // Closed
 }
 
-// اولویت تیکت
+// Ticket priority
 public enum TicketPriority
 {
     Low = 1,
@@ -20,17 +20,17 @@ public enum TicketPriority
     Critical = 4
 }
 
-// دسته‌بندی تیکت
+// Ticket category
 public enum TicketCategory
 {
-    Technical = 1,  // فنی
-    Financial = 2,  // مالی
-    Account = 3,    // حساب کاربری
-    General = 4     // عمومی
+    Technical = 1,  // Technical
+    Financial = 2,  // Financial
+    Account = 3,    // Account
+    General = 4     // General
 }
 
 // ============================================================================
-// جلسه ۲: تیکت (موجودیت اصلی سیستم)
+// Session 2: Ticket (the system's main entity)
 // ============================================================================
 public class Ticket
 {
@@ -61,21 +61,21 @@ public class Ticket
     [Display(Name = "آخرین به‌روزرسانی")]
     public DateTime UpdatedAt { get; set; } = DateTime.Now;
 
-    // نام کاربری ثبت‌کننده (برای کنترل مالکیت تیکت)
+    // Username of the creator (for ticket ownership checks)
     public string CreatedBy { get; set; } = string.Empty;
 
-    // نام نمایشی ثبت‌کننده (برای نمایش در رابط کاربری)
+    // Display name of the creator (for display in the UI)
     public string CreatedByName { get; set; } = string.Empty;
 
-    // نام کاربری کارشناسی که تیکت به او ارجاع شده است (اختیاری)
+    // Username of the agent the ticket is assigned to (optional)
     public string? AssignedTo { get; set; }
 
-    // پاسخ‌ها و مکاتبات مرتبط با تیکت
+    // Replies and correspondence related to the ticket
     public List<TicketReply> Replies { get; set; } = [];
 }
 
 // ============================================================================
-// جلسه ۲: پاسخ یا یادداشت داخلی روی تیکت
+// Session 2: Reply or internal note on a ticket
 // ============================================================================
 public class TicketReply
 {
@@ -89,21 +89,21 @@ public class TicketReply
     [Display(Name = "متن پاسخ")]
     public string Message { get; set; } = string.Empty;
 
-    // نام نمایشی نویسنده پاسخ
+    // Display name of the reply author
     [Display(Name = "نویسنده")]
     public string Author { get; set; } = string.Empty;
 
-    // نام کاربری نویسنده پاسخ
+    // Username of the reply author
     public string AuthorUserName { get; set; } = string.Empty;
 
-    // یادداشت داخلی فقط برای Admin و Agent نمایش داده می‌شود
+    // Internal notes are only shown to Admin and Agent users
     public bool IsInternalNote { get; set; }
 
     [Display(Name = "تاریخ پاسخ")]
     public DateTime CreatedAt { get; set; } = DateTime.Now;
 }
 
-// نمایش فارسی مقادیر Enumها در صفحات
+// Persian display strings for enum values on pages
 public static class TicketEnumExtensions
 {
     public static string ToPersian(this TicketStatus status) => status switch

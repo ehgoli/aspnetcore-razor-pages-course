@@ -1,9 +1,9 @@
 // ============================================================================
-//  پروژه دموی فصل اول دوره «Razor Pages در ASP.NET Core»
+//  Chapter 1 demo project for the "Razor Pages in ASP.NET Core" course
 //  ---------------------------------------------------------------------------
-//  این فایل نقطه شروع برنامه است و تقریباً همه سرویس‌ها و میان‌افزارهای
-//  مورد استفاده در ۳۲ جلسه فصل اول را با کامنت فارسی نشان می‌دهد.
-//  در هر بخش، شماره جلسه مربوطه ذکر شده تا پیدا کردن کد راحت‌تر باشد.
+//  This file is the application's entry point and demonstrates almost all services and middleware
+//  used across the 32 sessions of Chapter 1 with explanatory comments.
+//  Each section mentions the relevant session number to make the code easier to find.
 // ============================================================================
 
 using System.Text.Encodings.Web;
@@ -20,84 +20,84 @@ using RazorPagesDemo.Services;
 var builder = WebApplication.CreateBuilder(args);
 
 // ---------------------------------------------------------------------------
-// ۰) نمایش مستقیم حروف فارسی در خروجی HTML
+// 0) Display Persian characters directly in the HTML output
 // ---------------------------------------------------------------------------
-// به‌صورت پیش‌فرض، Razor کاراکترهای غیرانگلیسی (مثل فارسی) را به کدهای
-// HTML مثل &#x633; تبدیل می‌کند. با تنظیم زیر، متن فارسی خوانا در HTML می‌ماند.
+// By default, Razor encodes non-English characters (such as Persian) as
+// HTML entities like &#x633;. With the setting below, Persian text stays readable in HTML.
 builder.Services.Configure<WebEncoderOptions>(options =>
 {
     options.TextEncoderSettings = new TextEncoderSettings(UnicodeRanges.All);
 });
 
 // ---------------------------------------------------------------------------
-// ۱) ثبت سرویس‌های Razor Pages (جلسات ۳ و ۴)
+// 1) Register Razor Pages services (Sessions 3 and 4)
 // ---------------------------------------------------------------------------
-// AddRazorPages سرویس‌های لازم برای Pages و PageModel را ثبت می‌کند.
-// ورودی options برای تعریف «قراردادها» (Convention) استفاده شده است (جلسه ۳۰).
+// AddRazorPages registers the services required for Pages and PageModel.
+// The options argument is used to define conventions (Session 30).
 builder.Services
     .AddRazorPages(options =>
     {
-        // جلسه ۳۰: افزودن یک مسیر سفارشی برای صفحه About
-        // صفحه Pages/About.cshtml علاوه بر /About با آدرس /about-us هم در دسترس است.
+        // Session 30: Add a custom route for the About page
+        // Besides /About, the Pages/About.cshtml page is also available at /about-us.
         options.Conventions.AddPageRoute("/About", "about-us");
 
-        // جلسات ۲۹ و ۳۰: اعمال تنظیمات روی همه صفحات یک پوشه، بدون نوشتن Attribute
-        // در تک‌تک صفحات. اینجا پوشه Pages/Requests را پیکربندی می‌کنیم.
+        // Sessions 29 and 30: Apply settings to all pages in a folder without adding an attribute
+        // to every individual page. Here we configure the Pages/Requests folder.
         options.Conventions.AddFolderApplicationModelConvention("/Requests", model =>
         {
-            // فیلتر PageAuditFilter روی همه صفحات این پوشه اجرا می‌شود (جلسه ۲۸ و ۲۹).
+            // The PageAuditFilter runs on all pages in this folder (Sessions 28 and 29).
             model.Filters.Add(new ServiceFilterAttribute(typeof(PageAuditFilter)));
-            // همه صفحات این پوشه نیازمند ورود کاربر هستند (جلسه ۳۱).
+            // All pages in this folder require the user to be signed in (Session 31).
             model.Filters.Add(new AuthorizeFilter());
         });
 
-        // جلسه ۳۱: محدود کردن کل پوشه /Account به کاربران وارد‌شده
+        // Session 31: Restrict the entire /Account folder to signed-in users
         options.Conventions.AuthorizeFolder("/Account");
 
-        // اما صفحات Login، Register و AccessDenied باید برای همه باز باشند.
+        // However, the Login, Register, and AccessDenied pages must be open to everyone.
         options.Conventions.AllowAnonymousToPage("/Account/Login");
         options.Conventions.AllowAnonymousToPage("/Account/Register");
         options.Conventions.AllowAnonymousToPage("/Account/AccessDenied");
     })
-    // جلسات ۲۷ تا ۲۹: ثبت یک Page Filter سراسری (Global Filter)
-    // این فیلتر روی «همه» صفحات سایت اجرا می‌شود و یک هدر به پاسخ اضافه می‌کند.
+    // Sessions 27 to 29: Register a global Page Filter (Global Filter)
+    // This filter runs on all pages of the site and adds a header to the response.
     .AddMvcOptions(options =>
     {
         options.Filters.Add<GlobalHeaderFilter>();
     });
 
 // ---------------------------------------------------------------------------
-// ۲) MVC در کنار Razor Pages (جلسه ۷)
+// 2) MVC alongside Razor Pages (Session 7)
 // ---------------------------------------------------------------------------
-// برای اینکه یک Controller نمونه (StatusController) هم در کنار صفحات داشته باشیم.
+// So that we also have a sample controller (StatusController) alongside the pages.
 builder.Services.AddControllersWithViews();
 
 // ---------------------------------------------------------------------------
-// ۳) EF Core + SQLite (جلسه ۲۰)
+// 3) EF Core + SQLite (Session 20)
 // ---------------------------------------------------------------------------
-// ConnectionString در فایل appsettings.json تعریف شده است.
+// The ConnectionString is defined in the appsettings.json file.
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 // ---------------------------------------------------------------------------
-// ۴) سرویس‌های اختصاصی این پروژه دمو
+// 4) Custom services for this demo project
 // ---------------------------------------------------------------------------
-// DemoUserStore: کاربران نمونه برای بخش احراز هویت (جلسه ۳۱) و PageRemote (جلسه ۱۸)
+// DemoUserStore: sample users for authentication (Session 31) and PageRemote (Session 18)
 builder.Services.AddSingleton<DemoUserStore>();
 
-// PageAuditFilter با DI ساخته می‌شود تا ILogger به آن تزریق شود (جلسه ۲۸).
+// PageAuditFilter is created via DI so that ILogger can be injected into it (Session 28).
 builder.Services.AddScoped<PageAuditFilter>();
 
 // ---------------------------------------------------------------------------
-// ۵) احراز هویت و مجوزدهی با کوکی (جلسه ۳۱)
+// 5) Cookie-based authentication and authorization (Session 31)
 // ---------------------------------------------------------------------------
 builder.Services
     .AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(options =>
     {
-        // اگر کاربر وارد نشده باشد به این مسیر هدایت می‌شود.
+        // If the user is not signed in, they are redirected to this path.
         options.LoginPath = "/Account/Login";
-        // اگر کاربر وارد شده باشد ولی مجوز نداشته باشد (403) به این مسیر می‌رود.
+        // If the user is signed in but not authorized (403), they are redirected to this path.
         options.AccessDeniedPath = "/Account/AccessDenied";
         options.Cookie.Name = "RazorPagesDemo.Auth";
         options.ExpireTimeSpan = TimeSpan.FromHours(2);
@@ -109,10 +109,10 @@ builder.Services.AddAuthorization();
 var app = builder.Build();
 
 // ---------------------------------------------------------------------------
-// ساخت دیتابیس SQLite و درج داده‌های اولیه در اولین اجرا (جلسه ۲۰)
+// Create the SQLite database and seed initial data on first run (Session 20)
 // ---------------------------------------------------------------------------
-// در پروژه‌های واقعی بهتر است از Migrations استفاده شود؛ برای سادگی این دمو
-// از EnsureCreated استفاده کرده‌ایم.
+// In real projects, it is better to use Migrations; for simplicity in this demo
+// we have used EnsureCreated.
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
@@ -121,38 +121,38 @@ using (var scope = app.Services.CreateScope())
 }
 
 // ---------------------------------------------------------------------------
-// خط لوله پردازش درخواست‌ها (Middleware Pipeline)
+// Request processing pipeline (Middleware Pipeline)
 // ---------------------------------------------------------------------------
 if (!app.Environment.IsDevelopment())
 {
-    // جلسه ۲۲: در محیط Production خطاهای پیش‌بینی‌نشده به صفحه /Error هدایت می‌شوند.
+    // Session 22: In the Production environment, unhandled errors are redirected to the /Error page.
     app.UseExceptionHandler("/Error");
     app.UseHsts();
 }
 
-// جلسه ۲۲ و ۳۲: برای کدهای وضعیت (۴۰۴، ۴۰۳، ۴۰۰ و ...) صفحه مناسب نمایش داده می‌شود.
-// middleware وضعیت اصلی را حفظ می‌کند و صفحه /Errors/StatusCode را دوباره اجرا می‌کند.
+// Sessions 22 and 32: For status codes (404, 403, 400, etc.), an appropriate page is displayed.
+// The status code middleware preserves the original status code and re-executes the /Errors/StatusCode page.
 app.UseStatusCodePagesWithReExecute("/Errors/StatusCode", "?code={0}");
 
 app.UseHttpsRedirection();
 
-// سرویس‌دهی فایل‌های استاتیک پوشه wwwroot (جلسه ۳)
+// Serving static files from the wwwroot folder (Session 3)
 app.UseStaticFiles();
 
 app.UseRouting();
 
-// ترتیب این دو میان‌افزار مهم است: اول Authentication، سپس Authorization (جلسه ۳۱)
+// The order of these two middlewares matters: Authentication first, then Authorization (Session 31)
 app.UseAuthentication();
 app.UseAuthorization();
 
-// جلسه ۷: مسیرهای MVC در کنار Razor Pages
-// مثال: /mvc/status  →  StatusController.Index
-// مثال: /mvc/status/details/5  →  StatusController.Details(id = 5)
+// Session 7: MVC routes alongside Razor Pages
+// Example: /mvc/status  →  StatusController.Index
+// Example: /mvc/status/details/5  →  StatusController.Details(id = 5)
 app.MapControllerRoute(
     name: "mvc",
     pattern: "mvc/{controller=Status}/{action=Index}/{id?}");
 
-// جلسه ۳ و ۴: فعال‌سازی مسیرهای Razor Pages
+// Sessions 3 and 4: Enable Razor Pages routes
 app.MapRazorPages();
 
 app.Run();

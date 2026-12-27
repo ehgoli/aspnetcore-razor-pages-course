@@ -4,8 +4,8 @@ using RazorPagesDemo.Models;
 namespace RazorPagesDemo.Data;
 
 // ============================================================================
-// جلسه ۲۰: DbContext پروژه؛ پل ارتباطی برنامه با دیتابیس SQLite.
-// هر DbSet نشان‌دهنده یک جدول در دیتابیس است.
+// Session 20: Project DbContext; the bridge between the application and the SQLite database.
+// Each DbSet represents a table in the database.
 // ============================================================================
 public class AppDbContext : DbContext
 {
@@ -13,9 +13,9 @@ public class AppDbContext : DbContext
     {
     }
 
-    // جدول محصولات (برای بخش CRUD، جلسات ۲۰ تا ۲۵)
+    // Products table (for the CRUD section, Sessions 20 to 25)
     public DbSet<Product> Products => Set<Product>();
 
-    // جدول درخواست‌های پشتیبانی (برای فرم چندمرحله‌ای، جلسه ۲۶)
+    // Support requests table (for the multi-step form, Session 26)
     public DbSet<SupportRequest> SupportRequests => Set<SupportRequest>();
 }

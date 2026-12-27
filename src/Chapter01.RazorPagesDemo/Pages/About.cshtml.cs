@@ -3,8 +3,8 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 namespace RazorPagesDemo.Pages;
 
 // ============================================================================
-// جلسه ۳۰: این صفحه از طریق Convention در Program.cs مسیر اضافه /about-us
-// را هم گرفته است: options.Conventions.AddPageRoute("/About", "about-us");
+// Session 30: This page also gets the extra route /about-us through a convention
+// in Program.cs: options.Conventions.AddPageRoute("/About", "about-us");
 // ============================================================================
 public class AboutModel : PageModel
 {

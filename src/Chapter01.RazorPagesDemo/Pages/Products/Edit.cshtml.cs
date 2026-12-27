@@ -6,9 +6,9 @@ using RazorPagesDemo.Models;
 namespace RazorPagesDemo.Pages.Products;
 
 // ============================================================================
-// جلسه ۲۴: ویرایش محصول (Update)
-//   - OnGet: پیدا کردن محصول با شناسه مسیر و نمایش فرم
-//   - OnPost: به‌روزرسانی امن با TryUpdateModelAsync (فقط فیلدهای مجاز)
+// Session 24: Edit product (Update)
+//   - OnGet: Find the product by route ID and display the form
+//   - OnPost: Secure update with TryUpdateModelAsync (only allowed fields)
 // ============================================================================
 public class EditModel : PageModel
 {
@@ -42,8 +42,8 @@ public class EditModel : PageModel
             return NotFound();
         }
 
-        // جلسه ۲۴: به‌جای Bind مستقیم به موجودیت، فقط همین چند فیلد مجاز به‌روزرسانی می‌شوند.
-        // این کار جلوی Overposting (مثلاً دستکاری CreatedAt یا Id از طرف کاربر) را می‌گیرد.
+        // Session 24: Instead of binding directly to the entity, only these few fields are allowed to be updated.
+        // This prevents Overposting (e.g., a user tampering with CreatedAt or Id).
         if (await TryUpdateModelAsync(
                 product,
                 nameof(Product),
@@ -54,7 +54,7 @@ public class EditModel : PageModel
             return RedirectToPage("Details", new { id });
         }
 
-        // اعتبارسنجی ناموفق بود؛ همان فرم را با مقادیر واردشده و پیام‌های خطا نمایش می‌دهیم.
+        // Validation failed; we display the same form with the entered values and error messages.
         Product.Id = id;
         return Page();
     }

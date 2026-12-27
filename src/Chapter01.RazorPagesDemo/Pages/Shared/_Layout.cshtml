@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    @* جلسه ۱۲: ViewData برای انتقال عنوان صفحه از Page به Layout استفاده می‌شود *@
+    @* Session 12: ViewData is used to pass the page title from the Page to the Layout *@
     <title>@ViewData["Title"] - آموزش Razor Pages</title>
     <link rel="stylesheet" href="~/lib/bootstrap/bootstrap.rtl.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
@@ -56,7 +56,7 @@
                         @if (User.IsInRole("Admin"))
                         {
                             <li class="nav-item">
-                                @* جلسه ۱۵: لینک به صفحه داخل Area با asp-area *@
+                                @* Session 15: Linking to a page inside an Area with asp-area *@
                                 <a class="nav-link" asp-area="Admin" asp-page="/Index">👑 پنل مدیریت (Area)</a>
                             </li>
                         }

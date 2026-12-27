@@ -3,10 +3,10 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 namespace TicketingSystem.Rcl.Pages.Help;
 
 // ============================================================================
-// جلسه ۴ فصل سوم: یک صفحه کامل Razor Page داخل کتابخانه RCL
-//   - این صفحه از طریق DI به سرویس LibraryInfo (ثبت‌شده در AddTicketingSharedUi) دسترسی دارد.
-//   - پروژه میزبان می‌تواند همین مسیر (/Help/Index) را با یک صفحه هم‌نام در پوشه Pages خودش
-//     بازنویسی (Override) کند؛ در آن صورت نسخه پروژه میزبان نمایش داده می‌شود (جلسه ۶).
+// Session 4, Chapter 3: A complete Razor Page inside the RCL library
+//   - This page accesses the LibraryInfo service (registered in AddTicketingSharedUi) via DI.
+//   - The host project can override this same route (/Help/Index) with a same-named page in its own Pages folder;
+//     in that case, the host project's version is displayed (Session 6).
 // ============================================================================
 public class IndexModel : PageModel
 {

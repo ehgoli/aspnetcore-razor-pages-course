@@ -8,9 +8,9 @@ using RazorPagesDemo.Models;
 namespace RazorPagesDemo.Pages.Products;
 
 // ============================================================================
-// جلسه ۲۱: نمایش فهرست محصولات (Read از CRUD)
-// جلسه ۲۳: جست‌وجو و فیلتر با Query String و Model Binding
-//   آدرس نمونه: /Products?Search=کتاب&Category=کتاب
+// Session 21: Display the product list (Read from CRUD)
+// Session 23: Search and filter with Query String and Model Binding
+//   Sample URL: /Products?Search=book&Category=book
 // ============================================================================
 public class IndexModel : PageModel
 {
@@ -21,7 +21,7 @@ public class IndexModel : PageModel
         _db = db;
     }
 
-    // SupportsGet = true یعنی این خاصیت‌ها از Query String هم پر می‌شوند.
+    // SupportsGet = true means these properties are also populated from the Query String.
     [BindProperty(SupportsGet = true)]
     [Display(Name = "جست‌وجو")]
     public string? Search { get; set; }
@@ -36,7 +36,7 @@ public class IndexModel : PageModel
 
     public async Task OnGetAsync()
     {
-        // لیست دسته‌بندی‌ها برای منوی انتخاب
+        // Category list for the selection menu
         Categories = await _db.Products
             .Select(p => p.Category)
             .Distinct()
@@ -45,7 +45,7 @@ public class IndexModel : PageModel
 
         var query = _db.Products.AsNoTracking().AsQueryable();
 
-        // جلسه ۲۳: اعمال شرط‌های جست‌وجو بر اساس مقادیر دریافتی از Query String
+        // Session 23: Apply search conditions based on values received from the Query String
         if (!string.IsNullOrWhiteSpace(Search))
         {
             var term = Search.Trim();

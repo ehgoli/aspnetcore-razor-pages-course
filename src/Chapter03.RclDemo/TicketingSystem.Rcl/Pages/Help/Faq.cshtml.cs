@@ -3,10 +3,10 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 namespace TicketingSystem.Rcl.Pages.Help;
 
 // ============================================================================
-// جلسه ۴ و ۶ فصل سوم: پرسش‌های متداول (FAQ) از داخل کتابخانه RCL
-//   - این صفحه در پروژه میزبان Override نشده است؛ پس همیشه نسخه RCL نمایش داده می‌شود.
-//   - علاوه بر مسیر پیش‌فرض /Help/Faq، در Extension Method کتابخانه یک مسیر سفارشی
-//     به نام /faq هم برای آن ثبت شده است (AddPageRoute).
+// Session 4 and 6, Chapter 3: Frequently Asked Questions (FAQ) from inside the RCL library
+//   - This page is not overridden in the host project, so the RCL version is always displayed.
+//   - In addition to the default route /Help/Faq, a custom route
+//     named /faq is also registered for it in the library's extension method (AddPageRoute).
 // ============================================================================
 public class FaqModel : PageModel
 {

@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 namespace RazorPagesDemo.Pages;
 
 // ============================================================================
-// جلسه ۲۲: صفحه عمومی خطا برای خطاهای پیش‌بینی‌نشده در محیط Production
+// Session 22: General error page for unhandled errors in the Production environment
 // ============================================================================
 [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
 [IgnoreAntiforgeryToken]

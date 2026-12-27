@@ -3,9 +3,9 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 namespace RazorPagesDemo.Pages.Account;
 
 // ============================================================================
-// جلسه ۳۱ و ۳۲: صفحه «دسترسی غیرمجاز»
-// این صفحه در تنظیمات کوکی به‌عنوان AccessDeniedPath معرفی شده است.
-// کد وضعیت پاسخ را صریحاً ۴۰۳ قرار می‌دهیم تا صفحه واقعاً 403 برگرداند.
+// Sessions 31 and 32: "Access Denied" page
+// This page is specified as AccessDeniedPath in the cookie settings.
+// We explicitly set the response status code to 403 so the page actually returns 403.
 // ============================================================================
 public class AccessDeniedModel : PageModel
 {

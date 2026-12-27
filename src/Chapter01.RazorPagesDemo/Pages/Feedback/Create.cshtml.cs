@@ -5,10 +5,10 @@ using RazorPagesDemo.InputModels;
 namespace RazorPagesDemo.Pages.Feedback;
 
 // ============================================================================
-// جلسات ۱۶ و ۱۷: Model Binding و مدیریت ModelState در فرم بازخورد
-//   - فرم با متد POST ارسال می‌شود و فیلدها با [BindProperty] به Input متصل می‌شوند.
-//   - اعتبارسنجی DataAnnotations و IValidatableObject به‌صورت خودکار اجرا می‌شود.
-//   - نتیجه اعتبارسنجی در ModelState قرار می‌گیرد.
+// Sessions 16 and 17: Model Binding and ModelState management in the feedback form
+//   - The form is submitted with POST and fields are bound to input using [BindProperty].
+//   - DataAnnotations and IValidatableObject validation runs automatically.
+//   - The validation result is stored in ModelState.
 // ============================================================================
 public class CreateModel : PageModel
 {
@@ -24,15 +24,15 @@ public class CreateModel : PageModel
 
     public IActionResult OnPost()
     {
-        // جلسه ۱۷: بررسی نتیجه اعتبارسنجی
+        // Session 17: Check the validation result
         if (!ModelState.IsValid)
         {
-            // اگر خطایی وجود دارد، همان صفحه را با پیام‌های خطا دوباره نمایش می‌دهیم.
+            // If there is an error, we re-display the same page with error messages.
             return Page();
         }
 
-        // نمونه‌ای از افزودن خطای دستی (سمت سرور) به ModelState
-        // (مثلاً بعد از بررسی در دیتابیس یا یک سرویس دیگر)
+        // Example of adding a manual error (server-side) to ModelState
+        // (for example, after checking the database or another service)
         if (string.Equals(Input.FullName.Trim(), "تست", StringComparison.OrdinalIgnoreCase))
         {
             ModelState.AddModelError(nameof(Input.FullName), "این نام مجاز نیست (خطای سمت سرور).");
@@ -40,6 +40,6 @@ public class CreateModel : PageModel
         }
 
         SuccessMessage = $"ممنون {Input.FullName} عزیز! پیام شما دریافت شد. امتیاز ثبت‌شده: {Input.Rating} از ۵";
-        return RedirectToPage(); // الگوی PRG: Redirect after Post
+        return RedirectToPage(); // PRG pattern: Redirect after Post
     }
 }

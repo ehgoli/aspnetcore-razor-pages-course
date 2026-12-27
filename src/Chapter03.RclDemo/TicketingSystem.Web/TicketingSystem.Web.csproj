@@ -4,13 +4,13 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <!-- نام‌فضاها مثل فصل دوم می‌ماند تا کدهای صفحات بدون تغییر منتقل شوند -->
+    <!-- Namespaces stay the same as in Chapter 2 so page code can be moved over unchanged -->
     <RootNamespace>TicketingSystem</RootNamespace>
     <AssemblyName>TicketingSystem.Web</AssemblyName>
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- جلسه ۲ فصل سوم: ارجاع به کتابخانه RCL؛ به‌جای کپی‌کردن کد، کتابخانه را Reference می‌کنیم -->
+    <!-- Session 2 of Chapter 3: reference the RCL library; instead of copying code, we reference the library -->
     <ProjectReference Include="..\TicketingSystem.Rcl\TicketingSystem.Rcl.csproj" />
   </ItemGroup>
 

@@ -7,17 +7,17 @@ using RazorPagesDemo.Models;
 namespace RazorPagesDemo.Pages.Requests;
 
 // ============================================================================
-// جلسه ۲۶: مدیریت درخواست‌های چندمرحله‌ای و سناریوهای دارای چند Handler
-// این صفحه یک فرم ۳ مرحله‌ای است:
-//   مرحله ۱: عنوان، دسته‌بندی و اولویت
-//   مرحله ۲: شرح درخواست
-//   مرحله ۳: بازبینی و ثبت نهایی
-// هر مرحله Handler مخصوص خود را دارد:
-//   OnPostNext   → رفتن به مرحله بعد
-//   OnPostBack   → برگشت به مرحله قبل
-//   OnPostSubmit → ذخیره نهایی در دیتابیس
-// نکته: صفحه Requests/New از طریق Convention در Program.cs به PageAuditFilter
-// و AuthorizeFilter مجهز شده است.
+// Session 26: Handling multi-step requests and scenarios with multiple handlers
+// This page is a 3-step form:
+//   Step 1: Title, category, and priority
+//   Step 2: Request description
+//   Step 3: Review and final submission
+// Each step has its own handler:
+//   OnPostNext   → go to the next step
+//   OnPostBack   → go back to the previous step
+//   OnPostSubmit → save finally to the database
+// Note: The Requests/New page is configured via conventions in Program.cs with PageAuditFilter
+// and AuthorizeFilter.
 // ============================================================================
 public class NewModel : PageModel
 {
@@ -31,7 +31,7 @@ public class NewModel : PageModel
     [BindProperty]
     public SupportRequest Input { get; set; } = new();
 
-    // شماره مرحله فعلی (۱ تا ۳)؛ از طریق فیلد مخفی فرم بین مراحل رد و بدل می‌شود.
+    // Current step number (1 to 3); passed between steps through a hidden form field.
     [BindProperty(SupportsGet = true)]
     public int Step { get; set; } = 1;
 
@@ -45,10 +45,10 @@ public class NewModel : PageModel
         return Page();
     }
 
-    // دکمه «مرحله بعد»
+    // "Next step" button
     public IActionResult OnPostNext()
     {
-        // فقط فیلدهای مرحله جاری را اعتبارسنجی می‌کنیم؛ برای همین خطاهای قبلی ModelState را پاک می‌کنیم.
+        // We validate only the current step's fields; therefore we clear previous ModelState errors.
         ModelState.Clear();
 
         if (Step == 1)
@@ -73,7 +73,7 @@ public class NewModel : PageModel
         return Page();
     }
 
-    // دکمه «مرحله قبل» — داده‌های واردشده در فیلدهای مخفی فرم حفظ می‌شوند.
+    // "Previous step" button — entered data is preserved in the form's hidden fields.
     public IActionResult OnPostBack()
     {
         ModelState.Clear();
@@ -85,7 +85,7 @@ public class NewModel : PageModel
         return Page();
     }
 
-    // دکمه «ثبت نهایی»
+    // "Final submit" button
     public async Task<IActionResult> OnPostSubmitAsync()
     {
         ModelState.Clear();
@@ -95,7 +95,7 @@ public class NewModel : PageModel
 
         if (!step1Valid || !step2Valid)
         {
-            // کاربر را به اولین مرحله‌ای که خطا دارد برمی‌گردانیم.
+            // Return the user to the first step that has an error.
             Step = !step1Valid ? 1 : 2;
             return Page();
         }
@@ -111,8 +111,8 @@ public class NewModel : PageModel
         return RedirectToPage("Index");
     }
 
-    // اعتبارسنجی دستی فقط برای فیلدهای مشخص‌شده (بر اساس DataAnnotations)
-    // چون در فرم چندمرحله‌ای، فیلدهای مراحل بعد هنوز پر نشده‌اند.
+    // Manual validation only for the specified fields (based on DataAnnotations)
+    // Because in a multi-step form, later steps' fields are not filled yet.
     private bool ValidateProperties(params string[] propertyNames)
     {
         var isValid = true;

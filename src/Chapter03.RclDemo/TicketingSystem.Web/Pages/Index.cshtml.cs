@@ -6,10 +6,10 @@ using TicketingSystem.Models;
 namespace TicketingSystem.Pages;
 
 // ============================================================================
-// جلسه ۳: داشبورد پروژه
-//   - برای مهمان: صفحه معرفی و لینک ورود
-//   - برای کاربر عادی: آمار و تیکت‌های خودش
-//   - برای کارشناس و مدیر: آمار و تیکت‌های همه کاربران
+// Session 3: Project dashboard
+//   - For guests: an introduction page and a login link
+//   - For regular users: statistics and their own tickets
+//   - For agents and admins: statistics and tickets of all users
 // ============================================================================
 public class IndexModel : BasePageModel
 {
@@ -35,7 +35,7 @@ public class IndexModel : BasePageModel
 
         var query = _db.Tickets.AsNoTracking().AsQueryable();
 
-        // کاربر عادی فقط تیکت‌های خودش را می‌بیند؛ کارشناس و مدیر همه را.
+        // Regular users only see their own tickets; agents and admins see all of them.
         if (!IsStaff)
         {
             query = query.Where(t => t.CreatedBy == UserName);

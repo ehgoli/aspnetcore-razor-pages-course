@@ -1,10 +1,10 @@
 namespace TicketingSystem.Services;
 
-// اطلاعات یک کاربر نمونه (فقط برای آموزش؛ در پروژه واقعی از Identity استفاده کنید)
+// Information for a demo user (for training only; use Identity in a real project)
 public record DemoUser(string UserName, string Password, string DisplayName, string Role);
 
 // ============================================================================
-// جلسه ۴: کاربران نمونه پروژه با سه نقش Admin (مدیر)، Agent (کارشناس) و User (کاربر)
+// Session 4: Demo project users with three roles: Admin (administrator), Agent (support agent), and User (regular user)
 // ============================================================================
 public class DemoUserStore
 {

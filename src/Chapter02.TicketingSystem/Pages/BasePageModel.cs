@@ -4,24 +4,24 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 namespace TicketingSystem.Pages;
 
 // ============================================================================
-// کلاس پایه برای PageModelها: دسترسی راحت‌تر به اطلاعات کاربر جاری
-// (در جلسه ۴ فصل دوم توضیح داده شده است)
+// Base class for PageModels: convenient access to the current user's information
+// (explained in Session 4 of Chapter 2)
 // ============================================================================
 public abstract class BasePageModel : PageModel
 {
-    // نام کاربری (ClaimTypes.NameIdentifier) — برای بررسی مالکیت تیکت‌ها
+    // Username (ClaimTypes.NameIdentifier) — used to check ticket ownership
     protected string UserName => User.FindFirstValue(ClaimTypes.NameIdentifier) ?? string.Empty;
 
-    // نام نمایشی کاربر (ClaimTypes.Name) — برای نمایش در رابط کاربری
+    // User display name (ClaimTypes.Name) — used for display in the UI
     protected string DisplayName => User.Identity?.Name ?? string.Empty;
 
     protected bool IsAuthenticated => User.Identity?.IsAuthenticated == true;
     protected bool IsAdmin => User.IsInRole("Admin");
     protected bool IsAgent => User.IsInRole("Agent");
 
-    // کارشناس یا مدیر: دسترسی کامل به همه تیکت‌ها
+    // Agent or admin: full access to all tickets
     protected bool IsStaff => IsAdmin || IsAgent;
 
-    // نسخه عمومی برای استفاده در Viewها (مثلاً Pages/Index.cshtml)
+    // Public version for use in Views (e.g., Pages/Index.cshtml)
     public bool IsStaffMember => IsStaff;
 }

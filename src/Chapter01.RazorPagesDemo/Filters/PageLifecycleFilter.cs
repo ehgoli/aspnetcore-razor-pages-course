@@ -3,12 +3,12 @@ using Microsoft.AspNetCore.Mvc.Filters;
 namespace RazorPagesDemo.Filters;
 
 // ============================================================================
-// جلسه ۲۷: نمایش چرخه حیات یک Page Filter به‌صورت همزمان (Sync)
-// این فیلتر به‌صورت Attribute روی صفحه FiltersDemo اعمال شده است.
-// ترتیب اجرای متدها:
-//   ۱) OnPageHandlerSelected   → بعد از انتخاب Handler، قبل از Model Binding
-//   ۲) OnPageHandlerExecuting  → بعد از Model Binding، قبل از اجرای Handler
-//   ۳) OnPageHandlerExecuted   → بعد از اجرای Handler، قبل از اجرای Result
+// Session 27: Demonstrate the lifecycle of a Page Filter synchronously (Sync)
+// This filter is applied as an attribute on the FiltersDemo page.
+// Method execution order:
+//   1) OnPageHandlerSelected   → after handler selection, before model binding
+//   2) OnPageHandlerExecuting  → after model binding, before handler execution
+//   3) OnPageHandlerExecuted   → after handler execution, before result execution
 // ============================================================================
 public class PageLifecycleFilter : Attribute, IPageFilter
 {
@@ -19,8 +19,8 @@ public class PageLifecycleFilter : Attribute, IPageFilter
 
     public void OnPageHandlerExecuting(PageHandlerExecutingContext context)
     {
-        // اگر بخواهیم اجرای Handler را متوقف کنیم (Short-circuit)، می‌توانیم
-        // در اینجا context.Result را مقداردهی کنیم.
+        // If we want to stop handler execution (short-circuit), we can
+        // set context.Result here.
         context.HttpContext.Response.Headers["X-Filter-Lifecycle"] =
             $"{context.HttpContext.Response.Headers["X-Filter-Lifecycle"]},Executing";
     }

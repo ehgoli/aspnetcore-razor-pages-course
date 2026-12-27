@@ -48,13 +48,13 @@
     │   ├── _ViewImports.cshtml   ← namespace و Tag Helperها
     │   ├── _ViewStart.cshtml     ← اتصال به Layout اصلی
     │   └── Index.cshtml(.cs)     ← آدرس: /Admin
-@* لینک‌دهی به صفحات Area: *@
+@* Linking to Area pages: *@
 &lt;a asp-area="Admin" asp-page="/Index"&gt;پنل مدیریت&lt;/a&gt;</pre>
     </div>
 </div>
 
 <div class="mt-3 d-flex gap-2">
-    @* جلسه ۱۵: در صفحات Area برای لینک به صفحات اصلی باید asp-area="" بگذاریم *@
+    @* Session 15: On Area pages, to link to main pages we must set asp-area="" *@
     <a class="btn btn-outline-primary" asp-area="" asp-page="/Products/Index">مدیریت محصولات</a>
     <a class="btn btn-outline-secondary" asp-area="" asp-page="/Index">بازگشت به سایت</a>
 </div>

@@ -4,12 +4,12 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - سامانه مدیریت تیکت</title>
-    @* جلسه ۳: Layout مشترک از داخل کتابخانه RCL بارگذاری می‌شود.
-       کتابخانه به Bootstrap نیاز دارد؛ فرض این است که پروژه میزبان آن را فراهم می‌کند. *@
+    @* Session 3: The shared layout is loaded from inside the RCL library.
+       The library requires Bootstrap; it is assumed that the host project provides it. *@
     <link rel="stylesheet" href="~/lib/bootstrap/bootstrap.rtl.min.css" />
-    @* جلسه ۵: فایل‌های Static کتابخانه از مسیر /_content/{نام اسمبلی}/... سرو می‌شوند *@
+    @* Session 5: The library's static files are served from the /_content/{assembly name}/... path *@
     <link rel="stylesheet" href="/_content/TicketingSystem.Rcl/css/library.css" />
-    @* استایل‌های اختصاصی پروژه میزبان (اختیاری) *@
+    @* Host project-specific styles (optional) *@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
 <body class="d-flex flex-column min-vh-100">
@@ -38,7 +38,7 @@
                                 <a class="nav-link" asp-area="" asp-page="/Tickets/Create">➕ ثبت تیکت جدید</a>
                             </li>
                         }
-                        @* جلسه ۴: این دو صفحه از داخل کتابخانه RCL می‌آیند *@
+                        @* Session 4: These two pages come from inside the RCL library *@
                         <li class="nav-item">
                             <a class="nav-link" asp-area="" asp-page="/Help/Index">راهنما</a>
                         </li>
@@ -86,7 +86,7 @@
 
     <script src="~/lib/jquery/jquery.min.js"></script>
     <script src="~/lib/bootstrap/bootstrap.bundle.min.js"></script>
-    @* جلسه ۵: فایل JavaScript کتابخانه از مسیر _content سرو می‌شود *@
+    @* Session 5: The library's JavaScript file is served from the _content path *@
     <script src="/_content/TicketingSystem.Rcl/js/library.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)

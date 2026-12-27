@@ -4,40 +4,40 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 namespace RazorPagesDemo.Pages;
 
 // ============================================================================
-// جلسه ۹: آشنایی با Page Handlerها
-// در Razor Pages به‌جای نام‌گذاری Handler بر اساس HTTP Method (مثل MVC)،
-// می‌توانیم چند Handler با نام‌های مختلف داشته باشیم: OnPostApprove، OnPostReject و ...
-// در HTML با asp-page-handler="Approve" مشخص می‌کنیم کدام Handler اجرا شود.
+// Session 9: Introduction to Page Handlers
+// In Razor Pages, instead of naming handlers by HTTP method (as in MVC),
+// we can have multiple handlers with different names: OnPostApprove, OnPostReject, etc.
+// In HTML, we specify which handler runs with asp-page-handler="Approve".
 // ============================================================================
 public class HandlersDemoModel : PageModel
 {
-    // جلسه ۱۲: TempData برای نگه‌داری پیام پس از Redirect (الگوی PRG)
+    // Session 12: TempData for keeping a message after a Redirect (PRG pattern)
     [TempData]
     public string? Message { get; set; }
 
-    // برای نمایش اینکه در درخواست جاری کدام Handler اجرا شده است
+    // To show which handler ran in the current request
     public string CurrentHandler { get; private set; } = "OnGet";
 
     public void OnGet()
     {
     }
 
-    // نام Handler در URL به صورت ?handler=Approve تولید می‌شود.
-    // این Handler به‌جای Redirect، مستقیم صفحه را برمی‌گرداند (PageResult).
+    // The handler name is generated in the URL as ?handler=Approve.
+    // Instead of redirecting, this handler returns the page directly (PageResult).
     public IActionResult OnPostApprove()
     {
         CurrentHandler = nameof(OnPostApprove);
         return Page();
     }
 
-    // این Handler از الگوی Post/Redirect/Get استفاده می‌کند.
+    // This handler uses the Post/Redirect/Get pattern.
     public IActionResult OnPostReject()
     {
         Message = "Handler «رد» (OnPostReject) اجرا شد و با الگوی PRG به همین صفحه برگشتیم.";
         return RedirectToPage();
     }
 
-    // نام Handler می‌تواند بخشی از آدرس صفحه مقصد هم باشد.
+    // The handler name can also be part of the destination page's URL.
     public IActionResult OnPostDelete()
     {
         Message = "Handler «حذف» (OnPostDelete) اجرا شد. در پروژه واقعی اینجا رکورد حذف می‌شود.";

@@ -7,10 +7,10 @@ using RazorPagesDemo.Models;
 namespace RazorPagesDemo.Pages.Products;
 
 // ============================================================================
-// جلسه ۸: مسیر سفارشی با پارامتر ورودی — @page "{id:int}" در فایل cshtml
-//   آدرس: /Products/Details/5
-//   مقدار {id:int} به‌عنوان پارامتر id به Handler پاس داده می‌شود.
-// جلسه ۲۲: اگر محصولی با این شناسه نباشد، NotFound() برگردانده می‌شود (کد ۴۰۴).
+// Session 8: Custom route with an input parameter — @page "{id:int}" in the cshtml file
+//   URL: /Products/Details/5
+//   The value {id:int} is passed as the id parameter to the handler.
+// Session 22: If no product exists with this ID, NotFound() is returned (code 404).
 // ============================================================================
 public class DetailsModel : PageModel
 {
@@ -31,7 +31,7 @@ public class DetailsModel : PageModel
 
         if (Product is null)
         {
-            // جلسه ۲۲ و ۳۲: کد وضعیت 404 و نمایش صفحه سفارشی از طریق UseStatusCodePagesWithReExecute
+            // Sessions 22 and 32: Status code 404 and displaying the custom page via UseStatusCodePagesWithReExecute
             return NotFound();
         }
 

@@ -8,10 +8,10 @@ using TicketingSystem.Models;
 namespace TicketingSystem.Pages.Tickets;
 
 // ============================================================================
-// جلسه ۱۰: حذف تیکت (فقط مدیر سیستم)
-//   - صفحه حذف الگوی دو مرحله‌ای دارد: GET برای نمایش تأییدیه، POST برای حذف واقعی.
-//   - Authorize(Roles = "Admin") باعث می‌شود کاربر عادی/کارشناس به AccessDenied (۴۰۳) برود.
-//   - پاسخ‌های تیکت به‌خاطر Cascade Delete در DbContext همراه تیکت حذف می‌شوند.
+// Session 10: Delete a ticket (system admin only)
+//   - The delete page follows a two-step pattern: GET shows confirmation, POST performs the actual delete.
+//   - Authorize(Roles = "Admin") sends regular users/agents to AccessDenied (403).
+//   - Ticket replies are deleted along with the ticket due to Cascade Delete in the DbContext.
 // ============================================================================
 [Authorize(Roles = "Admin")]
 public class DeleteModel : BasePageModel

@@ -8,7 +8,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- جلسه ۲ فصل دوم: EF Core + SQLite برای ذخیره تیکت‌ها و پاسخ‌ها -->
+    <!-- Session 2 of Chapter 2: EF Core + SQLite for storing tickets and replies -->
     <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.16" />
   </ItemGroup>
 

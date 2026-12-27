@@ -1,11 +1,11 @@
 // ============================================================================
-//  پروژه میزبان فصل سوم: TicketingSystem.Web
+//  Chapter 3 host project: TicketingSystem.Web
 //  ---------------------------------------------------------------------------
-//  همان پروژه تیکت فصل دوم است که حالا بخش‌های مشترک رابط کاربری (Layout،
-//  Partialها، صفحات راهنما و فایل‌های Static) را از کتابخانه TicketingSystem.Rcl
-//  دریافت می‌کند. تنها کار لازم برای فعال‌سازی کتابخانه:
+//  This is the same ticketing project from Chapter 2, which now receives the
+//  shared UI pieces (Layout, Partials, help pages, and Static files) from the
+//  TicketingSystem.Rcl library. The only work needed to enable the library:
 //      builder.Services.AddTicketingSharedUi();
-//  و ارجاع پروژه (ProjectReference) به TicketingSystem.Rcl.csproj
+//  and a project reference (ProjectReference) to TicketingSystem.Rcl.csproj
 // ============================================================================
 
 using System.Text.Encodings.Web;
@@ -21,37 +21,37 @@ using TicketingSystem.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// نمایش مستقیم حروف فارسی در خروجی HTML (به‌جای کدهای &#x...;)
+// Render Persian letters directly in HTML output (instead of &#x...; codes)
 builder.Services.Configure<WebEncoderOptions>(options =>
 {
     options.TextEncoderSettings = new TextEncoderSettings(UnicodeRanges.All);
 });
 
 // ---------------------------------------------------------------------------
-// جلسه ۱ و ۱۲ فصل دوم: ثبت Razor Pages به همراه Conventionهای سراسری
-// جلسه ۲ فصل سوم: ثبت سرویس‌ها و Conventionهای کتابخانه RCL
+// Sessions 1 and 12 of Chapter 2: register Razor Pages with global conventions
+// Session 2 of Chapter 3: register RCL library services and conventions
 // ---------------------------------------------------------------------------
 builder.Services
     .AddRazorPages(options =>
     {
-        // همه صفحات زیر پوشه /Tickets نیازمند ورود کاربر هستند.
+        // All pages under the /Tickets folder require the user to be signed in.
         options.Conventions.AuthorizeFolder("/Tickets");
 
-        // همه صفحات /Account نیازمند ورود هستند، به‌جز Login و AccessDenied.
+        // All /Account pages require sign-in, except Login and AccessDenied.
         options.Conventions.AuthorizeFolder("/Account");
         options.Conventions.AllowAnonymousToPage("/Account/Login");
         options.Conventions.AllowAnonymousToPage("/Account/AccessDenied");
 
-        // افزودن فیلتر ثبت فعالیت به همه صفحات /Tickets از طریق Convention
+        // Add the activity logging filter to all /Tickets pages via a convention
         options.Conventions.AddFolderApplicationModelConvention("/Tickets", model =>
         {
             model.Filters.Add(new ServiceFilterAttribute(typeof(TicketActivityFilter)));
         });
     });
 
-// فراخوانی Extension Method کتابخانه RCL:
-//   - ثبت سرویس LibraryInfo
-//   - افزودن مسیر سفارشی /faq برای صفحه /Help/Faq کتابخانه
+// Call the RCL library extension method:
+//   - registers the LibraryInfo service
+//   - adds the custom /faq route for the library's /Help/Faq page
 builder.Services.AddTicketingSharedUi();
 
 // ---------------------------------------------------------------------------
@@ -60,12 +60,12 @@ builder.Services.AddTicketingSharedUi();
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-// سرویس کاربران نمونه و فیلتر فعالیت
+// Demo user store and activity filter
 builder.Services.AddSingleton<DemoUserStore>();
 builder.Services.AddScoped<TicketActivityFilter>();
 
 // ---------------------------------------------------------------------------
-// احراز هویت با کوکی و مدیریت نقش‌ها
+// Cookie authentication and role management
 // ---------------------------------------------------------------------------
 builder.Services
     .AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
@@ -82,7 +82,7 @@ builder.Services.AddAuthorization();
 
 var app = builder.Build();
 
-// ساخت دیتابیس و درج داده‌های نمونه در اولین اجرا
+// Create the database and seed sample data on first run
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
@@ -92,23 +92,23 @@ using (var scope = app.Services.CreateScope())
 
 if (!app.Environment.IsDevelopment())
 {
-    // در محیط Production خطاهای مدیریت‌نشده با همان صفحه یکپارچه خطا نمایش داده می‌شوند.
+    // In Production, unhandled exceptions are displayed using the same unified error page.
     app.UseExceptionHandler("/Errors/StatusCode?code=500");
     app.UseHsts();
 }
 
-// صفحه سفارشی برای کدهای وضعیت (۴۰۴، ۴۰۳، ۴۰۰ و ...)
+// Custom page for status codes (404, 403, 400, etc.)
 app.UseStatusCodePagesWithReExecute("/Errors/StatusCode", "?code={0}");
 
 app.UseHttpsRedirection();
 
-// جلسه ۵ فصل سوم: UseStaticFiles هم فایل‌های wwwroot پروژه میزبان و هم فایل‌های
-// Static کتابخانه RCL را از مسیر /_content/{AssemblyName}/... سرو می‌کند.
+// Session 5 of Chapter 3: UseStaticFiles serves both the host project's wwwroot files and the
+// RCL library's Static files from the /_content/{AssemblyName}/... path.
 app.UseStaticFiles();
 
 app.UseRouting();
 
-// ترتیب Authentication و Authorization مهم است
+// The order of Authentication and Authorization is important
 app.UseAuthentication();
 app.UseAuthorization();
 

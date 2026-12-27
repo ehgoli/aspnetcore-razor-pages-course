@@ -3,13 +3,13 @@ using RazorPagesDemo.Models;
 namespace RazorPagesDemo.Data;
 
 // ============================================================================
-// جلسه ۲۰: درج داده‌های نمونه در اولین اجرای برنامه
+// Session 20: Insert sample data on the first run of the application
 // ============================================================================
 public static class DbInitializer
 {
     public static void Seed(AppDbContext db)
     {
-        // اگر قبلاً محصولی ثبت شده باشد، کار تمام است.
+        // If a product has already been inserted, we are done.
         if (db.Products.Any())
         {
             return;

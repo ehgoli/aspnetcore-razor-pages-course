@@ -7,10 +7,10 @@ using TicketingSystem.Models;
 namespace TicketingSystem.Pages.Tickets;
 
 // ============================================================================
-// جلسه ۸: ثبت تیکت جدید
-//   - فرم با TicketInputModel کار می‌کند (نه خود موجودیت) تا از Overposting جلوگیری شود.
-//   - فیلدهای CreatedBy و Status و تاریخ‌ها در سرور مقداردهی می‌شوند.
-//   - این صفحه از طریق Convention پوشه /Tickets فقط برای کاربران واردشده باز است.
+// Session 8: Create a new ticket
+//   - The form uses TicketInputModel (not the entity itself) to prevent overposting.
+//   - The CreatedBy, Status, and date fields are set on the server.
+//   - This page is only accessible to signed-in users via the /Tickets folder convention.
 // ============================================================================
 public class CreateModel : BasePageModel
 {

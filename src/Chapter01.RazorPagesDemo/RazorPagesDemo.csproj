@@ -8,7 +8,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- جلسه ۲۰: EF Core + SQLite برای بخش CRUD -->
+    <!-- Session 20: EF Core + SQLite for the CRUD section -->
     <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.16" />
   </ItemGroup>
 

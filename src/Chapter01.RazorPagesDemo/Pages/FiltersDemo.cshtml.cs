@@ -5,11 +5,11 @@ using RazorPagesDemo.Filters;
 namespace RazorPagesDemo.Pages;
 
 // ============================================================================
-// جلسات ۲۷ تا ۲۹: صفحه نمایش Page Filterها
-//   - [PageLifecycleFilter] یک فیلتر همزمان (Sync) است که مستقیماً روی PageModel
-//     اعمال شده و مراحل چرخه حیات را در هدر X-Filter-Lifecycle می‌نویسد.
-//   - [ServiceFilter(typeof(PageAuditFilter))] فیلتر Async ثبت‌شده در DI را اجرا می‌کند.
-//   - GlobalHeaderFilter از طریق Program.cs روی همه صفحات اجرا می‌شود.
+// Sessions 27 to 29: Page demonstrating Page Filters
+//   - [PageLifecycleFilter] is a synchronous (Sync) filter applied directly to the
+//     PageModel and writes the lifecycle stages to the X-Filter-Lifecycle header.
+//   - [ServiceFilter(typeof(PageAuditFilter))] runs the Async filter registered in DI.
+//   - GlobalHeaderFilter runs on all pages via Program.cs.
 // ============================================================================
 [PageLifecycleFilter]
 [ServiceFilter(typeof(PageAuditFilter))]

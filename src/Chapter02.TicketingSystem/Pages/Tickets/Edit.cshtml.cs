@@ -7,10 +7,10 @@ using TicketingSystem.Models;
 namespace TicketingSystem.Pages.Tickets;
 
 // ============================================================================
-// جلسه ۹: ویرایش تیکت
-//   - کارشناس/مدیر می‌تواند هر تیکتی را ویرایش کند.
-//   - کاربر عادی فقط تیکت‌های خودش را، آن هم تا وقتی بسته نشده است.
-//   - در غیر این صورت Forbid (کد ۴۰۳) برگردانده می‌شود.
+// Session 9: Edit a ticket
+//   - An agent/admin can edit any ticket.
+//   - A regular user can only edit their own tickets, and only while they are not closed.
+//   - Otherwise Forbid (status code 403) is returned.
 // ============================================================================
 public class EditModel : BasePageModel
 {

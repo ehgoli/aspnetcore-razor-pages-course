@@ -4,25 +4,25 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 namespace RazorPagesDemo.Pages;
 
 // ============================================================================
-// جلسه ۱۲: انتقال داده با ViewData و TempData
-//   - ViewData: فقط در همان درخواست معتبر است (مثل ViewData["Title"]).
-//   - TempData: در درخواست بعدی (بعد از Redirect) هم در دسترس است و بعد پاک می‌شود.
+// Session 12: Passing data with ViewData and TempData
+//   - ViewData: valid only for the current request (like ViewData["Title"]).
+//   - TempData: also available in the next request (after a Redirect), then cleared.
 // ============================================================================
 public class ViewDataDemoModel : PageModel
 {
-    // TempData می‌تواند به‌صورت یک Property با Attribute [TempData] تعریف شود.
+    // TempData can be defined as a property with the [TempData] attribute.
     [TempData]
     public string? FlashMessage { get; set; }
 
     public void OnGet()
     {
-        // مقادیر ViewData فقط برای همین درخواست هستند و در Layout هم قابل استفاده‌اند.
+        // ViewData values are only for this request and can also be used in the Layout.
         ViewData["Message"] = "این مقدار با ViewData در همین درخواست ارسال شده و در رندر شدن صفحه دیده می‌شود.";
     }
 
     public IActionResult OnPost()
     {
-        // مقدار TempData ذخیره می‌شود و بعد از Redirect در درخواست بعدی خوانده می‌شود.
+        // The TempData value is saved and read in the next request after a Redirect.
         FlashMessage = $"این پیام با TempData ارسال شد و بعد از Redirect نمایش داده می‌شود. زمان: {DateTime.Now:HH:mm:ss}";
         return RedirectToPage();
     }

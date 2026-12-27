@@ -4,13 +4,13 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 namespace RazorPagesDemo.Pages.Errors;
 
 // ============================================================================
-// جلسه ۳۲: صفحه یکپارچه برای نمایش خطاهای HTTP (۴۰۴، ۴۰۳، ۴۰۰ و ...)
-// در Program.cs با UseStatusCodePagesWithReExecute تنظیم شده است.
+// Session 32: Unified page for displaying HTTP errors (404, 403, 400, etc.)
+// Configured in Program.cs with UseStatusCodePagesWithReExecute.
 //
-// نکته مهم: Middleware وضعیت، درخواست را با همان HTTP Method اصلی (مثلاً POST)
-// دوباره اجرا می‌کند؛ بنابراین صفحه خطا باید هم OnGet و هم OnPost داشته باشد.
-// همچنین چون ممکن است درخواست اصلی توکن Anti-forgery نداشته باشد،
-// ویژگی IgnoreAntiforgeryToken را قرار داده‌ایم.
+// Important note: The status code middleware re-executes the request with the same original HTTP method (e.g., POST)
+// so the error page must have both OnGet and OnPost.
+// Also, because the original request may not have an anti-forgery token,
+// we have added the IgnoreAntiforgeryToken attribute.
 // ============================================================================
 [IgnoreAntiforgeryToken]
 public class StatusCodeModel : PageModel

@@ -6,9 +6,9 @@ using RazorPagesDemo.Models;
 namespace RazorPagesDemo.Pages.Requests;
 
 // ============================================================================
-// جلسه ۲۶ (تکمیلی): نمایش درخواست‌های ثبت‌شده
-// این صفحه در Program.cs از طریق Convention به AuthorizeFilter و PageAuditFilter
-// مجهز شده است (جلسات ۲۸ تا ۳۱).
+// Session 26 (supplement): Display submitted requests
+// This page is configured in Program.cs via conventions with AuthorizeFilter and PageAuditFilter
+// (Sessions 28 to 31).
 // ============================================================================
 public class IndexModel : PageModel
 {

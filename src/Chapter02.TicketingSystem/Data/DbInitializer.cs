@@ -3,7 +3,7 @@ using TicketingSystem.Models;
 namespace TicketingSystem.Data;
 
 // ============================================================================
-// جلسه ۲: داده‌های اولیه برای اینکه پروژه از همان ابتدا قابل آزمایش باشد
+// Session 2: Seed data so the project can be tested right from the start
 // ============================================================================
 public static class DbInitializer
 {

@@ -4,8 +4,8 @@ using Microsoft.AspNetCore.Mvc.Filters;
 namespace TicketingSystem.Filters;
 
 // ============================================================================
-// جلسه ۱۲: فیلتر اختصاصی برای ثبت فعالیت کاربران روی صفحات /Tickets
-// این فیلتر از طریق Convention در Program.cs روی همه صفحات پوشه Tickets اعمال شده است.
+// Session 12: custom filter for logging user activity on /Tickets pages
+// This filter is applied to all pages in the Tickets folder via a convention in Program.cs.
 // ============================================================================
 public class TicketActivityFilter : IAsyncPageFilter, IOrderedFilter
 {
@@ -16,7 +16,7 @@ public class TicketActivityFilter : IAsyncPageFilter, IOrderedFilter
         _logger = logger;
     }
 
-    // عدد کمتر = اجرای زودتر بین فیلترها
+    // Lower number = runs earlier among filters
     public int Order => 50;
 
     public Task OnPageHandlerSelectionAsync(PageHandlerSelectedContext context)
@@ -31,7 +31,7 @@ public class TicketActivityFilter : IAsyncPageFilter, IOrderedFilter
         var handler = context.HandlerMethod?.Name ?? "None";
         var user = context.HttpContext.User.Identity?.Name ?? "مهمان";
 
-        // مقدار هدر HTTP باید ASCII باشد؛ بنابراین فقط نام صفحه و Handler را در هدر می‌گذاریم.
+        // HTTP header values must be ASCII; therefore we only put the page name and Handler in the header.
         context.HttpContext.Response.Headers["X-Ticket-Audit"] = $"{page}:{handler}";
 
         _logger.LogInformation(

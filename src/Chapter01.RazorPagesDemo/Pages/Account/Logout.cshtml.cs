@@ -6,16 +6,16 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 namespace RazorPagesDemo.Pages.Account;
 
 // ============================================================================
-// جلسه ۳۱: خروج از حساب کاربری (فقط با درخواست POST برای جلوگیری از حمله CSRF)
+// Session 31: Sign out of the user account (POST only to prevent CSRF attacks)
 // ============================================================================
 public class LogoutModel : PageModel
 {
-    // اگر کسی این آدرس را با GET باز کند، به صفحه اصلی هدایت می‌شود.
+    // If someone opens this URL with GET, they are redirected to the home page.
     public IActionResult OnGet() => RedirectToPage("/Index");
 
     public async Task<IActionResult> OnPostAsync()
     {
-        // پاک کردن کوکی احراز هویت
+        // Clear the authentication cookie
         await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
         return RedirectToPage("/Index");
     }

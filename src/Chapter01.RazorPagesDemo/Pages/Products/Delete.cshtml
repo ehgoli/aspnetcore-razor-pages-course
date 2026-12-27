@@ -35,7 +35,7 @@
                 </tbody>
             </table>
 
-            @* جلسه ۲۵: حذف فقط با درخواست POST انجام می‌شود (نه لینک GET) *@
+            @* Session 25: Delete is performed only with a POST request (not a GET link) *@
             <form method="post" class="d-flex gap-2">
                 <button type="submit" class="btn btn-danger">بله، حذف کن</button>
                 <a class="btn btn-outline-secondary" asp-page="Details" asp-route-id="@Model.Product.Id">انصراف</a>

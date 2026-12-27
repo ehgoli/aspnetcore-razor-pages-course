@@ -4,7 +4,7 @@ using TicketingSystem.Models;
 namespace TicketingSystem.Data;
 
 // ============================================================================
-// جلسه ۲: DbContext پروژه تیکتینگ
+// Session 2: Ticketing project DbContext
 // ============================================================================
 public class AppDbContext : DbContext
 {
@@ -19,14 +19,14 @@ public class AppDbContext : DbContext
     {
         base.OnModelCreating(modelBuilder);
 
-        // رابطه یک‌به‌چند بین تیکت و پاسخ‌ها؛ با حذف تیکت، پاسخ‌هایش هم حذف می‌شوند.
+        // One-to-many relationship between tickets and replies; deleting a ticket also deletes its replies.
         modelBuilder.Entity<Ticket>()
             .HasMany(t => t.Replies)
             .WithOne(r => r.Ticket)
             .HasForeignKey(r => r.TicketId)
             .OnDelete(DeleteBehavior.Cascade);
 
-        // ایندکس برای سریع‌تر شدن جست‌وجو و فیلتر وضعیت
+        // Index to speed up searching and filtering by status
         modelBuilder.Entity<Ticket>()
             .HasIndex(t => t.Status);
     }

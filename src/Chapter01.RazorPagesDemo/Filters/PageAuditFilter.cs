@@ -4,21 +4,21 @@ using Microsoft.AspNetCore.Mvc.Filters;
 namespace RazorPagesDemo.Filters;
 
 // ============================================================================
-// جلسه ۲۸: فیلتر اختصاصی Razor Pages برای ثبت لاگ اجرای صفحه و Handler
-// این فیلتر هم به‌صورت Attribute روی صفحه FiltersDemo اعمال شده و هم از طریق
-// Convention روی همه صفحات پوشه /Requests (جلسه ۲۹).
+// Session 28: Custom Razor Pages filter for logging page and handler execution
+// This filter is applied both as an attribute on the FiltersDemo page and via
+// a convention on all pages in the /Requests folder (Session 29).
 // ============================================================================
 public class PageAuditFilter : IAsyncPageFilter, IOrderedFilter
 {
     private readonly ILogger<PageAuditFilter> _logger;
 
-    // چون این فیلتر در DI ثبت شده، می‌توانیم ILogger را تزریق کنیم.
+    // Because this filter is registered in DI, we can inject ILogger.
     public PageAuditFilter(ILogger<PageAuditFilter> logger)
     {
         _logger = logger;
     }
 
-    // ترتیب اجرای فیلترها؛ عدد کمتر یعنی اجرای زودتر.
+    // Filter execution order; a lower number means earlier execution.
     public int Order => 100;
 
     public Task OnPageHandlerSelectionAsync(PageHandlerSelectedContext context)
@@ -37,15 +37,15 @@ public class PageAuditFilter : IAsyncPageFilter, IOrderedFilter
         var page = context.ActionDescriptor.ViewEnginePath;
         var handler = context.HandlerMethod?.Name ?? "None";
 
-        // قبل از اجرای Handler: هدر و لاگ شروع
-        // نکته: مقدار هدر HTTP باید فقط کاراکترهای ASCII داشته باشد؛ برای همین از "None" استفاده می‌کنیم.
+        // Before handler execution: set header and log the start
+        // Note: HTTP header values must contain only ASCII characters; that is why we use "None".
         context.HttpContext.Response.Headers["X-Page-Audit"] = $"{page}:{handler}";
         _logger.LogInformation("[PageAudit] شروع اجرای {Page} ({Handler})", page, handler);
 
-        // اجرای Handler صفحه
+        // Execute the page handler
         await next();
 
-        // بعد از اجرای Handler
+        // After handler execution
         stopwatch.Stop();
         _logger.LogInformation(
             "[PageAudit] پایان اجرای {Page} ({Handler}) - مدت: {Elapsed} میلی‌ثانیه",

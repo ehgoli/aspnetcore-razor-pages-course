@@ -4,11 +4,11 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 namespace TicketingSystem.Pages.Errors;
 
 // ============================================================================
-// جلسه ۱۱: صفحه یکپارچه خطاهای HTTP (۴۰۴، ۴۰۳، ۴۰۰، ۴۰۵ و ...)
-// در Program.cs با UseStatusCodePagesWithReExecute ثبت شده است؛ هر درخواستی که
-// پاسخ بدون بدنه با کد خطا برگرداند، به این صفحه با پارامتر code هدایت می‌شود.
-// نکته: Middleware روش درخواست اصلی (مثلاً POST) را حفظ می‌کند؛ پس هر دو
-// Handler مربوط به GET و POST را داریم و توکن Anti-forgery را نادیده می‌گیریم.
+// Session 11: Unified HTTP error page (404, 403, 400, 405, ...)
+// Registered in Program.cs with UseStatusCodePagesWithReExecute; any request that
+// returns a bodyless error response is re-executed to this page with the code parameter.
+// Note: the middleware preserves the original request method (e.g., POST), so we
+// have handlers for both GET and POST and ignore the anti-forgery token.
 // ============================================================================
 [IgnoreAntiforgeryToken]
 public class StatusCodeModel : PageModel

@@ -3,15 +3,15 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 namespace TicketingSystem.Pages.Account;
 
 // ============================================================================
-// جلسه ۱۱: صفحه دسترسی غیرمجاز (۴۰۳)
-// وقتی کاربری وارد شده اما نقش لازم (مثلاً Admin) را ندارد،
-// Cookie Authentication او را به این صفحه هدایت می‌کند (AccessDeniedPath).
+// Session 11: Access denied page (403)
+// When a signed-in user lacks the required role (e.g., Admin),
+// Cookie Authentication redirects them to this page (AccessDeniedPath).
 // ============================================================================
 public class AccessDeniedModel : PageModel
 {
     public void OnGet()
     {
-        // کد وضعیت واقعی ۴۰۳ را حفظ می‌کنیم تا مرورگر و ابزارها خطای دسترسی را ببینند.
+        // Preserve the actual 403 status code so the browser and tools see an access error.
         Response.StatusCode = StatusCodes.Status403Forbidden;
     }
 }

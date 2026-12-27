@@ -6,16 +6,16 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 namespace TicketingSystem.Pages.Account;
 
 // ============================================================================
-// جلسه ۴: خروج از حساب کاربری
-// خروج فقط با درخواست POST انجام می‌شود تا با یک لینک یا تصویر خارجی
-// (CSRF) کاربر به‌صورت ناخواسته خارج نشود؛ Razor Pages به‌طور خودکار
-// توکن Anti-forgery فرم را بررسی می‌کند.
+// Session 4: Sign out of the user account
+// Sign-out is only performed via a POST request so that an external link or image
+// (CSRF) cannot sign the user out unintentionally; Razor Pages automatically
+// validates the form's anti-forgery token.
 // ============================================================================
 public class LogoutModel : PageModel
 {
     public IActionResult OnGet()
     {
-        // ورود مستقیم با GET به این صفحه معنا ندارد؛ به داشبورد برمی‌گردیم.
+        // Navigating directly to this page with GET makes no sense; redirect back to the dashboard.
         return RedirectToPage("/Index");
     }
 

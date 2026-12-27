@@ -4,9 +4,9 @@ using TicketingSystem.Models;
 namespace TicketingSystem.InputModels;
 
 // ============================================================================
-// جلسات ۷ و ۸: مدل ورودی فرم‌های ثبت و ویرایش تیکت
-// استفاده از Input Model به‌جای Bind مستقیم به موجودیت Ticket باعث می‌شود
-// فقط فیلدهای مجاز از سمت کاربر دریافت شوند (جلوگیری از Overposting).
+// Sessions 7 and 8: Input model for the ticket creation and edit forms
+// Using an Input Model instead of binding directly to the Ticket entity ensures
+// that only allowed fields are received from the user (prevents Overposting).
 // ============================================================================
 public class TicketInputModel
 {

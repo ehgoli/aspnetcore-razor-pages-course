@@ -7,9 +7,9 @@ using RazorPagesDemo.Models;
 namespace RazorPagesDemo.Pages.Products;
 
 // ============================================================================
-// جلسه ۲۵: پیاده‌سازی فرایند حذف (Delete)
-//   - OnGet: نمایش صفحه تأیید حذف (هیچ چیزی حذف نمی‌شود)
-//   - OnPost: حذف واقعی رکورد بعد از تأیید کاربر
+// Session 25: Implement the delete process (Delete)
+//   - OnGet: Display the delete confirmation page (nothing is deleted)
+//   - OnPost: Actually delete the record after user confirmation
 // ============================================================================
 public class DeleteModel : PageModel
 {

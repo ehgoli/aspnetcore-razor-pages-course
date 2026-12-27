@@ -3,8 +3,8 @@ using Microsoft.AspNetCore.Mvc;
 namespace RazorPagesDemo.Controllers;
 
 // ============================================================================
-// جلسه ۷: یک Controller ساده MVC در کنار Razor Pages
-// مسیر این Controller در Program.cs با MapControllerRoute تعریف شده است:
+// Session 7: A simple MVC controller alongside Razor Pages
+// This controller's route is defined in Program.cs with MapControllerRoute:
 //   /mvc/status             → StatusController.Index
 //   /mvc/status/details/5   → StatusController.Details(id = 5)
 // ============================================================================

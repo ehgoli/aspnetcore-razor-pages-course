@@ -1,9 +1,9 @@
 // ============================================================================
-//  پروژه عملی فصل دوم: سیستم مدیریت تیکت (Ticketing System)
+//  Chapter 2 Practical Project: Ticketing System
 //  ---------------------------------------------------------------------------
-//  این پروژه جمع‌بندی آموخته‌های فصل اول در قالب یک سناریوی واقعی است:
-//  ثبت تیکت، پاسخ‌گویی، تغییر وضعیت، جست‌وجو، صفحه‌بندی، کنترل دسترسی،
-//  Page Filter و صفحات خطای سفارشی.
+//  This project brings together what you learned in Chapter 1 in a realistic scenario:
+//  creating tickets, replying, changing status, searching, pagination, access control,
+//  Page Filters, and custom error pages.
 // ============================================================================
 
 using System.Text.Encodings.Web;
@@ -18,28 +18,28 @@ using TicketingSystem.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// نمایش مستقیم حروف فارسی در خروجی HTML (به‌جای کدهای &#x...;)
+// Display Persian characters directly in HTML output (instead of &#x...; codes)
 builder.Services.Configure<WebEncoderOptions>(options =>
 {
     options.TextEncoderSettings = new TextEncoderSettings(UnicodeRanges.All);
 });
 
 // ---------------------------------------------------------------------------
-// جلسه ۱ و ۱۲: ثبت Razor Pages به همراه Conventionهای سراسری
+// Sessions 1 and 12: Register Razor Pages with global conventions
 // ---------------------------------------------------------------------------
 builder.Services
     .AddRazorPages(options =>
     {
-        // همه صفحات زیر پوشه /Tickets نیازمند ورود کاربر هستند.
+        // All pages under the /Tickets folder require the user to be signed in.
         options.Conventions.AuthorizeFolder("/Tickets");
 
-        // همه صفحات /Account نیازمند ورود هستند، به‌جز Login و AccessDenied.
+        // All /Account pages require sign-in, except Login and AccessDenied.
         options.Conventions.AuthorizeFolder("/Account");
         options.Conventions.AllowAnonymousToPage("/Account/Login");
         options.Conventions.AllowAnonymousToPage("/Account/AccessDenied");
 
-        // جلسه ۱۲: افزودن فیلتر ثبت فعالیت به همه صفحات /Tickets از طریق Convention
-        // (بدون نوشتن Attribute روی تک‌تک صفحات)
+        // Session 12: Add the activity-logging filter to all /Tickets pages via a convention
+        // (without writing an attribute on each individual page)
         options.Conventions.AddFolderApplicationModelConvention("/Tickets", model =>
         {
             model.Filters.Add(new ServiceFilterAttribute(typeof(TicketActivityFilter)));
@@ -47,17 +47,17 @@ builder.Services
     });
 
 // ---------------------------------------------------------------------------
-// جلسه ۲: EF Core + SQLite
+// Session 2: EF Core + SQLite
 // ---------------------------------------------------------------------------
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-// سرویس کاربران نمونه (جلسه ۴) و فیلتر فعالیت (جلسه ۱۲)
+// Demo user service (Session 4) and activity filter (Session 12)
 builder.Services.AddSingleton<DemoUserStore>();
 builder.Services.AddScoped<TicketActivityFilter>();
 
 // ---------------------------------------------------------------------------
-// جلسه ۴: احراز هویت با کوکی و مدیریت نقش‌ها
+// Session 4: Cookie authentication and role management
 // ---------------------------------------------------------------------------
 builder.Services
     .AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
@@ -75,7 +75,7 @@ builder.Services.AddAuthorization();
 var app = builder.Build();
 
 // ---------------------------------------------------------------------------
-// جلسه ۲: ساخت دیتابیس و درج داده‌های نمونه در اولین اجرا
+// Session 2: Create the database and seed sample data on first run
 // ---------------------------------------------------------------------------
 using (var scope = app.Services.CreateScope())
 {
@@ -90,14 +90,14 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
-// جلسه ۱۲: صفحه سفارشی برای کدهای وضعیت (۴۰۴، ۴۰۳، ۴۰۰ و ...)
+// Session 12: Custom page for status codes (404, 403, 400, ...)
 app.UseStatusCodePagesWithReExecute("/Errors/StatusCode", "?code={0}");
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 app.UseRouting();
 
-// ترتیب Authentication و Authorization مهم است (جلسه ۴)
+// The order of Authentication and Authorization matters (Session 4)
 app.UseAuthentication();
 app.UseAuthorization();
 

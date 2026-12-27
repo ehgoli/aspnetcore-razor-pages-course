@@ -9,7 +9,7 @@ using RazorPagesDemo.Services;
 namespace RazorPagesDemo.Pages.Account;
 
 // ============================================================================
-// جلسه ۳۱: صفحه ورود و ایجاد کوکی احراز هویت
+// Session 31: Login page and creating the authentication cookie
 // ============================================================================
 public class LoginModel : PageModel
 {
@@ -23,7 +23,7 @@ public class LoginModel : PageModel
     [BindProperty]
     public LoginInput Input { get; set; } = new();
 
-    // آدرس بازگشت (اگر کاربر از صفحه محافظت‌شده به اینجا هدایت شده باشد)
+    // Return URL (if the user was redirected here from a protected page)
     [BindProperty(SupportsGet = true)]
     public string? ReturnUrl { get; set; }
 
@@ -41,7 +41,7 @@ public class LoginModel : PageModel
 
     public IActionResult OnGet()
     {
-        // اگر کاربر قبلاً وارد شده، نیازی به فرم ورود نیست.
+        // If the user is already signed in, there is no need for the login form.
         if (User.Identity?.IsAuthenticated == true)
         {
             return RedirectToPage("/Index");
@@ -60,12 +60,12 @@ public class LoginModel : PageModel
         var user = _users.Validate(Input.UserName, Input.Password);
         if (user is null)
         {
-            // خطای عمومی (نه مشخص کردن اینکه نام کاربری اشتباه است یا رمز)
+            // Generic error (without revealing whether the username or the password is wrong)
             ModelState.AddModelError(string.Empty, "نام کاربری یا رمز عبور اشتباه است.");
             return Page();
         }
 
-        // ساخت Claimها و کوکی احراز هویت
+        // Create claims and the authentication cookie
         var claims = new List<Claim>
         {
             new(ClaimTypes.NameIdentifier, user.UserName),
@@ -81,7 +81,7 @@ public class LoginModel : PageModel
             principal,
             new AuthenticationProperties { IsPersistent = true });
 
-        // فقط به آدرس‌های داخلی سایت هدایت می‌شویم (جلوگیری از Open Redirect)
+        // We only redirect to internal site URLs (preventing Open Redirect)
         if (!string.IsNullOrEmpty(ReturnUrl) && Url.IsLocalUrl(ReturnUrl))
         {
             return LocalRedirect(ReturnUrl);
